@@ -1,0 +1,9 @@
+[Event "ChessWithJev"]
+[Site "ChessWithJev"]
+[Date "2026.10.22"]
+[Round "01"]
+[White "Jev"]
+[Black "Stockfish"]
+[Result "0-1"]
+
+1. e4 d5 2. exd5 c6 3. dxc6 e5 4. Nf3 Nxc6 5. d4 e4 6. Nc3 exf3 7. gxf3 Bb4 8. d5 Ne5 9. d6 Qxd6 10. Bb5+ Kf8 11. O-O Bf5 12. Qxd6+ Bxd6 13. Nd5 Nxf3+ 14. Kh1 Ne7 15. Nxe7 Bxe7 16. Be8 Rxe8 17. Bg5 Bxg5 18. Rfe1 Nxe1 19. Rxe1 Be7 20. Rxe7 Kxe7 21. Kg2 b6 22. f4 Bxc2 23. f5 Bxf5 24. Kf3 Rc8 25. Ke3 Rhd8 26. Kf4 Rd3 27. Kxf5 Rc4 28. Ke5 Rdd4 29. Kf5 f6 30. b4 g6# 0-1
