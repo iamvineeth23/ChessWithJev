@@ -24,8 +24,8 @@
     "semantic_hash": ""
   },
   "tests/test_board.py": {
-    "mtime": 1792554845.6133819,
-    "seen": 1792554855.133332,
+    "mtime": 1793518500.1703813,
+    "seen": 1793520219.767631,
     "ast_hash": "d41974c9082804a4c679900e716e4628",
     "semantic_hash": ""
   },
@@ -36,9 +36,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1792552876.3950474,
-    "seen": 1792554855.133336,
-    "ast_hash": "2773c37da666a5c8c1d455b1a09e5646",
+    "mtime": 1793557024.1952875,
+    "seen": 1793557060.030345,
+    "ast_hash": "44560f4893850eb126f0b532409f48ae",
     "semantic_hash": ""
   },
   "src/game/controller.py": {
@@ -48,8 +48,8 @@
     "semantic_hash": ""
   },
   "src/game/log.py": {
-    "mtime": 1792552876.4358437,
-    "seen": 1792554855.1333241,
+    "mtime": 1793518500.1695259,
+    "seen": 1793520219.767623,
     "ast_hash": "2a90b1105b569ff016889387f495602c",
     "semantic_hash": ""
   },
@@ -66,8 +66,8 @@
     "semantic_hash": ""
   },
   "src/ui/board_view.py": {
-    "mtime": 1792554852.9263797,
-    "seen": 1792554855.1333299,
+    "mtime": 1792555048.3537855,
+    "seen": 1793520219.767628,
     "ast_hash": "60913ad409ec7abffb0fa44d596b661b",
     "semantic_hash": ""
   },
@@ -126,14 +126,14 @@
     "semantic_hash": ""
   },
   "tests/test_linux_support.py": {
-    "mtime": 1792234445.55979,
-    "seen": 1792299576.0444741,
+    "mtime": 1793518500.1709902,
+    "seen": 1793520219.767633,
     "ast_hash": "16549a696a77a84f7313e805214258fb",
     "semantic_hash": ""
   },
   "requirements.txt": {
-    "mtime": 1792234445.555573,
-    "seen": 1792299576.044479,
+    "mtime": 1793518500.1675777,
+    "seen": 1793520219.767639,
     "ast_hash": "ae0f0efa9c64b8d5f12018696505b66e",
     "semantic_hash": ""
   },
@@ -141,6 +141,36 @@
     "mtime": 1791171280.7149236,
     "seen": 1792299576.04448,
     "ast_hash": "dc7029285e18bcbce3411bd6de64474d",
+    "semantic_hash": ""
+  },
+  "scripts/plot_jev_analysis.py": {
+    "mtime": 1793557024.1952755,
+    "seen": 1793557060.030328,
+    "ast_hash": "e572e7ae3bcf978a2e4cd25ec8f43e03",
+    "semantic_hash": ""
+  },
+  "tests/test_plot_jev_analysis.py": {
+    "mtime": 1793556958.8863611,
+    "seen": 1793557060.030344,
+    "ast_hash": "01b3306ea9acd14b114f7a88c0aedda9",
+    "semantic_hash": ""
+  },
+  "gamelog/jev-confidence-vs-cpl.png": {
+    "mtime": 1793557028.4923985,
+    "seen": 1793557060.03035,
+    "ast_hash": "23894564beed5bd4b8d6436ae182657c",
+    "semantic_hash": ""
+  },
+  "gamelog/jev-confidence-vs-move-number.png": {
+    "mtime": 1793557028.1316133,
+    "seen": 1793557060.0303512,
+    "ast_hash": "cabb63bb08dd1b5cefc91316c25c031a",
+    "semantic_hash": ""
+  },
+  "gamelog/stockfish-eval-vs-move-number.png": {
+    "mtime": 1793557028.2723408,
+    "seen": 1793557060.0303519,
+    "ast_hash": "edb68eb7309cd084cdbafa1d56ae3708",
     "semantic_hash": ""
   }
 }

@@ -61,6 +61,20 @@ The Evaluation tab compares the position after each played move with the positio
 - Each JSON log records every move with the Stockfish evaluation after it (`evaluation.wdl_expectation_white`), the top 5 alternative moves Stockfish proposed for that ply as shown in the Move Analysis tab (`stockfish_top_moves`, `null` until that ply has been analysed), the Stockfish eval of the actually played move (`stockfish_played_score_white`, same scale/condition as the top moves, for deriving centipawn loss), and when Jev is a player, Jev's `confidence` in each of its own moves plus its top 5 move recommendations with their probabilities (`jev_top_moves`, absent on other players' moves).
 - **Export PGN** writes the current game under `gamelog/pgn/`.
 
+## Analysis plots
+
+Generate three themed analysis charts (app-style colors) from every saved record in `gamelog/rec/`:
+
+```bash
+.venv/bin/python scripts/plot_jev_analysis.py
+```
+
+- `gamelog/jev-confidence-vs-move-number.png` — Jev's confidence after each of its moves, one line per game.
+- `gamelog/stockfish-eval-vs-move-number.png` — Stockfish's pawn evaluation after each of Jev's moves, from Jev's perspective, one line per game. The axis starts at +3/-10 pawns and stretches with the data; forced-mate positions carry no pawn value and are drawn as open markers at the axis edge.
+- `gamelog/jev-confidence-vs-cpl.png` — every Jev decision as confidence vs. centipawn loss with a median trend line; the axis is capped at 1500 cp. Forced-mate decisions have no meaningful centipawn loss, so they are excluded from the reported correlation and drawn as open markers at the cap.
+
+Operationally: `--records-dir` and `--out-dir` override the `gamelog/rec` and `gamelog` defaults, `--dpi` sets resolution. The script also prints a per-game summary (final balance, median centipawn loss) and the Spearman correlation ρ(confidence, centipawn loss) over the non-forced-mate decisions.
+
 ## Development
 
 Run the test suite with:
