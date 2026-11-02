@@ -195,6 +195,37 @@ def test_pawn_tick_steps_keep_the_axis_gridded(plots):
     assert plots.pawn_tick_step(200) == 20
 
 
+def test_pawn_zero_fraction_splits_the_scale_at_zero(plots):
+    assert plots.pawn_zero_fraction(3, -10) == pytest.approx(10 / 13)
+    assert plots.pawn_zero_fraction(3, -24) == pytest.approx(24 / 27)
+    assert plots.pawn_zero_fraction(2, -2) == pytest.approx(0.5)
+
+
+def capture_render(monkeypatch) -> dict:
+    """Run a plot call while keeping a handle to the rendered figure open."""
+    import matplotlib.figure
+
+    captured = {}
+    original = matplotlib.figure.Figure.savefig
+
+    def capture(self, *args, **kwargs):
+        captured['fig'] = self
+        return original(self, *args, **kwargs)
+
+    monkeypatch.setattr(matplotlib.figure.Figure, 'savefig', capture)
+    return captured
+
+
+def pawn_series(plots) -> list:
+    """One game whose played evals straddle zero, for zone-shade assertions."""
+    game = record('g1')
+    game['moves'] = [
+        jev_move(1, played={'cp': 50}),    # +0.5 pawns, Jev ahead
+        jev_move(2, played={'cp': -100}),  # -1.0 pawns, Stockfish ahead
+    ]
+    return plots.build_series([game])
+
+
 def test_build_series_numbers_moves_per_game_and_keeps_metadata(plots):
     game_one = record('a')
     game_one['moves'] = [
@@ -248,6 +279,33 @@ def test_load_game_records_errors_are_friendly(plots, tmp_path):
     (tmp_path / 'broken.json').write_text('{oops')
     with pytest.raises(ValueError, match='not valid JSON'):
         plots.load_game_records(tmp_path)
+
+
+# --------------------------------------------------------------------------- #
+# panel styling
+# --------------------------------------------------------------------------- #
+
+def test_eval_zones_shade_above_and_below_zero(plots, monkeypatch, tmp_path):
+    captured = capture_render(monkeypatch)
+    plots.plot_evaluations(pawn_series(plots), tmp_path / 'eval.png', 72)
+
+    ax = captured['fig'].axes[0]
+    green, dark = [patch for patch in ax.patches if patch.get_zorder() == 0.2]
+    zero = plots.pawn_zero_fraction(3, -10)  # view stays at the +3..-10 default
+    assert ax.get_ylim() == pytest.approx((-10, 3))
+    assert zero == pytest.approx(green.get_y())          # green starts at 0 pawns
+    assert 1 - zero == pytest.approx(green.get_height())
+    assert zero == pytest.approx(dark.get_height())      # dark fills space below
+    assert 0 == pytest.approx(dark.get_y())
+
+
+def test_panels_have_no_offset_shadow_rectangle(plots, monkeypatch, tmp_path):
+    captured = capture_render(monkeypatch)
+    plots.plot_evaluations(pawn_series(plots), tmp_path / 'eval.png', 72)
+
+    strays = [patch for patch in captured['fig'].axes[0].patches
+              if not patch.get_clip_on() or patch.get_zorder() <= -1]
+    assert strays == []
 
 
 # --------------------------------------------------------------------------- #

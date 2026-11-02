@@ -349,6 +349,15 @@ def pawn_tick_step(span: int) -> int:
             return step
     return 50
 
+
+def pawn_zero_fraction(top: float, bottom: float) -> float:
+    """Axes-fraction height where the 0-pawn line sits between the axis bounds.
+
+    Plot 2 shades the panel above zero in green and below zero in dark, so the
+    split must come from the data limits rather than the top of the scale.
+    """
+    return (0 - bottom) / (top - bottom)
+
 def _import_matplotlib():
     """Headless matplotlib with the app's monospace font stack resolved."""
     import matplotlib
@@ -364,15 +373,12 @@ def _import_matplotlib():
 
 
 def _style_axes(ax, *, x_ticks=None, y_ticks=None, y_labels=None) -> None:
-    """Panel look: chart background, 1px grid border, hard offset shadow, muted grid."""
-    from matplotlib.patches import Rectangle
-    from matplotlib.transforms import ScaledTranslation
+    """Panel look: chart background, 1px grid border, muted grid.
 
-    figure = ax.figure
+    No offset shadow rectangle: unlike sized app cards, a plain patched slab is
+    not covered by the axes fill and reads as a stray misaligned box.
+    """
     ax.set_facecolor(THEME['chart'])
-    transform = ax.transAxes + ScaledTranslation(9 / 72, -9 / 72, figure.dpi_scale_trans)
-    ax.add_patch(Rectangle((0, 0), 1, 1, transform=transform, facecolor=THEME['shadow'],
-                           edgecolor='none', clip_on=False, zorder=-10))
     for key, spine in ax.spines.items():
         spine.set(color=THEME['grid'], linewidth=1.1)
     ax.tick_params(colors=THEME['grid'], labelcolor=THEME['muted'], labelsize=9.5, length=0, pad=7)
@@ -387,11 +393,12 @@ def _style_axes(ax, *, x_ticks=None, y_ticks=None, y_labels=None) -> None:
 
 
 def _panel_header(figure, kicker: str, title: str, meta: str = '') -> None:
-    figure.text(0.094, 0.958, kicker.upper(), color=THEME['muted'], fontsize=10.5,
+    # Header sits high enough that the legend strip below never touches the title.
+    figure.text(0.094, 0.966, kicker.upper(), color=THEME['muted'], fontsize=10.5,
                 va='top', fontweight='bold')
-    figure.text(0.094, 0.916, title.upper(), color=THEME['green'], fontsize=17, va='top')
+    figure.text(0.094, 0.924, title.upper(), color=THEME['green'], fontsize=17, va='top')
     if meta:
-        figure.text(0.947, 0.958, meta.upper(), color=THEME['muted'], fontsize=9.5, va='top', ha='right')
+        figure.text(0.947, 0.966, meta.upper(), color=THEME['muted'], fontsize=9.5, va='top', ha='right')
 
 
 def _panel_footer(figure, left: str, right: str) -> None:
@@ -487,8 +494,8 @@ def plot_evaluations(series: list[GameSeries], out_path: Path, dpi: int) -> None
     ax.set_xlim(0.3, max_moves + 0.3)
     ax.set_ylim(bottom, top)
 
-    # Zone shades like the app's dashboard chart: faint green above even, dark below.
-    zero_fraction = top / (top - bottom)
+    # Zone shades like the app's evaluation chart: faint green above even, dark below.
+    zero_fraction = pawn_zero_fraction(top, bottom)
     ax.add_patch(Rectangle((0, zero_fraction), 1, 1 - zero_fraction, transform=ax.transAxes,
                            facecolor=THEME['green'], alpha=0.035, edgecolor='none', zorder=0.2))
     ax.add_patch(Rectangle((0, 0), 1, zero_fraction, transform=ax.transAxes,
@@ -596,12 +603,12 @@ def plot_confidence_loss(series: list[GameSeries], out_path: Path, dpi: int) -> 
 
 def _legend(ax, handles, labels) -> None:
     """Legend strip above the panel so data lines are never covered."""
-    legend = ax.legend(handles, labels, loc='lower center', bbox_to_anchor=(0.5, 1.004),
+    legend = ax.legend(handles, labels, loc='lower center', bbox_to_anchor=(0.5, 1.012),
                        ncols=max(len(labels), 1), frameon=True,
                        facecolor=THEME['bg'], edgecolor=THEME['grid'],
                        fontsize=9, handlelength=1.7, columnspacing=1.9,
                        handletextpad=0.55, labelcolor=THEME['text'], framealpha=1,
-                       borderpad=1.0)
+                       borderpad=0.6)
     legend.get_frame().set_linewidth(1.0)
 
 
