@@ -18,9 +18,10 @@
   "16": "Application Stack",
   "17": "Repository-Only Scope",
   "18": "User-Facing README Policy",
-  "19": "write_game_log",
+  "19": "write_pgn",
   "20": "correlation",
   "21": "plot_jev_analysis.py",
   "22": "centipawn_loss",
-  "23": ".pawn_evals"
+  "23": ".pawn_evals",
+  "24": "test_analysis_state.py"
 }

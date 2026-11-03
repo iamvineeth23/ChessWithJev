@@ -354,18 +354,6 @@
       "source_location": "L7"
     },
     {
-      "id": "src_game_controller_best_move_position",
-      "label": "best_move_position()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "board.py",
-      "file_type": "code",
-      "norm_label": "best_move_position()",
-      "source_file": "src/game/controller.py",
-      "source_location": "L21"
-    },
-    {
       "id": "src_game_controller_stockfish_path",
       "label": "stockfish_path()",
       "_callable": true,
@@ -400,54 +388,6 @@
       "norm_label": "latest_game_players()",
       "source_file": "src/ui/analysis.py",
       "source_location": "L16"
-    },
-    {
-      "id": "src_ui_analysis_state_analysis_snapshot",
-      "label": "analysis_snapshot()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "board.py",
-      "file_type": "code",
-      "norm_label": "analysis_snapshot()",
-      "source_file": "src/ui/analysis_state.py",
-      "source_location": "L28"
-    },
-    {
-      "id": "src_ui_analysis_state_decode_score",
-      "label": "decode_score()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "board.py",
-      "file_type": "code",
-      "norm_label": "decode_score()",
-      "source_file": "src/ui/analysis_state.py",
-      "source_location": "L15"
-    },
-    {
-      "id": "src_ui_analysis_state_encode_score",
-      "label": "encode_score()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "board.py",
-      "file_type": "code",
-      "norm_label": "encode_score()",
-      "source_file": "src/ui/analysis_state.py",
-      "source_location": "L9"
-    },
-    {
-      "id": "src_ui_analysis_state_restore_analysis",
-      "label": "restore_analysis()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "board.py",
-      "file_type": "code",
-      "norm_label": "restore_analysis()",
-      "source_file": "src/ui/analysis_state.py",
-      "source_location": "L68"
     },
     {
       "id": "src_ui_board_lock_window_aspect_ratio",
@@ -558,114 +498,6 @@
       "source_location": "L21"
     },
     {
-      "id": "tests_test_analysis_state_test_analysis_score_survives_json_round_trip",
-      "label": "test_analysis_score_survives_json_round_trip()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "board.py",
-      "file_type": "code",
-      "norm_label": "test_analysis_score_survives_json_round_trip()",
-      "source_file": "tests/test_analysis_state.py",
-      "source_location": "L17"
-    },
-    {
-      "id": "tests_test_analysis_state_test_best_post_move_evaluation_survives_restore_without_engine_calls",
-      "label": "test_best_post_move_evaluation_survives_restore_without_engine_calls()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "board.py",
-      "file_type": "code",
-      "norm_label": "test_best_post_move_evaluation_survives_restore_without_engine_calls()",
-      "source_file": "tests/test_analysis_state.py",
-      "source_location": "L101"
-    },
-    {
-      "id": "tests_test_analysis_state_test_invalid_saved_analysis_is_ignored",
-      "label": "test_invalid_saved_analysis_is_ignored()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "board.py",
-      "file_type": "code",
-      "norm_label": "test_invalid_saved_analysis_is_ignored()",
-      "source_file": "tests/test_analysis_state.py",
-      "source_location": "L175"
-    },
-    {
-      "id": "tests_test_analysis_state_test_page_restore_reuses_analysis_and_computes_only_missing_entries",
-      "label": "test_page_restore_reuses_analysis_and_computes_only_missing_entries()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "board.py",
-      "file_type": "code",
-      "norm_label": "test_page_restore_reuses_analysis_and_computes_only_missing_entries()",
-      "source_file": "tests/test_analysis_state.py",
-      "source_location": "L126"
-    },
-    {
-      "id": "tests_test_analysis_state_test_restored_analysis_accepts_snapshots_without_redo_entries",
-      "label": "test_restored_analysis_accepts_snapshots_without_redo_entries()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "board.py",
-      "file_type": "code",
-      "norm_label": "test_restored_analysis_accepts_snapshots_without_redo_entries()",
-      "source_file": "tests/test_analysis_state.py",
-      "source_location": "L69"
-    },
-    {
-      "id": "tests_test_analysis_state_test_restored_analysis_ignores_snapshot_redo_mismatch",
-      "label": "test_restored_analysis_ignores_snapshot_redo_mismatch()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "board.py",
-      "file_type": "code",
-      "norm_label": "test_restored_analysis_ignores_snapshot_redo_mismatch()",
-      "source_file": "tests/test_analysis_state.py",
-      "source_location": "L84"
-    },
-    {
-      "id": "tests_test_analysis_state_test_restored_analysis_preserves_claimed_draw_evaluation",
-      "label": "test_restored_analysis_preserves_claimed_draw_evaluation()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "board.py",
-      "file_type": "code",
-      "norm_label": "test_restored_analysis_preserves_claimed_draw_evaluation()",
-      "source_file": "tests/test_analysis_state.py",
-      "source_location": "L21"
-    },
-    {
-      "id": "tests_test_analysis_state_test_restored_analysis_preserves_jev_predictions",
-      "label": "test_restored_analysis_preserves_jev_predictions()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "board.py",
-      "file_type": "code",
-      "norm_label": "test_restored_analysis_preserves_jev_predictions()",
-      "source_file": "tests/test_analysis_state.py",
-      "source_location": "L35"
-    },
-    {
-      "id": "tests_test_analysis_state_test_restored_analysis_preserves_jev_predictions_for_redo_continuation",
-      "label": "test_restored_analysis_preserves_jev_predictions_for_redo_continuation()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "board.py",
-      "file_type": "code",
-      "norm_label": "test_restored_analysis_preserves_jev_predictions_for_redo_continuation()",
-      "source_file": "tests/test_analysis_state.py",
-      "source_location": "L48"
-    },
-    {
       "id": "tests_test_board_test_analysis_chart_uses_each_logged_evaluation_and_marks_balance",
       "label": "test_analysis_chart_uses_each_logged_evaluation_and_marks_balance()",
       "_callable": true,
@@ -767,23 +599,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 19,
-      "community_name": "write_game_log",
+      "community_name": "write_pgn",
       "file_type": "code",
       "norm_label": "export_pgn()",
       "source_file": "src/game/log.py",
       "source_location": "L9"
-    },
-    {
-      "id": "src_game_log_write_game_log",
-      "label": "write_game_log()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 19,
-      "community_name": "write_game_log",
-      "file_type": "code",
-      "norm_label": "write_game_log()",
-      "source_file": "src/game/log.py",
-      "source_location": "L31"
     },
     {
       "id": "src_game_log_write_pgn",
@@ -791,7 +611,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 19,
-      "community_name": "write_game_log",
+      "community_name": "write_pgn",
       "file_type": "code",
       "norm_label": "write_pgn()",
       "source_file": "src/game/log.py",
@@ -803,7 +623,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 19,
-      "community_name": "write_game_log",
+      "community_name": "write_pgn",
       "file_type": "code",
       "norm_label": ".save_pgn()",
       "source_file": "src/ui/board_view.py",
@@ -815,7 +635,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 19,
-      "community_name": "write_game_log",
+      "community_name": "write_pgn",
       "file_type": "code",
       "norm_label": "prevent_game_log_writes()",
       "source_file": "tests/test_board.py",
@@ -827,7 +647,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 19,
-      "community_name": "write_game_log",
+      "community_name": "write_pgn",
       "file_type": "code",
       "norm_label": "test_analysis_without_a_completed_log_shows_the_requested_warning()",
       "source_file": "tests/test_board.py",
@@ -839,7 +659,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 19,
-      "community_name": "write_game_log",
+      "community_name": "write_pgn",
       "file_type": "code",
       "norm_label": "test_completed_game_logs_use_latest_or_saved_paths()",
       "source_file": "tests/test_board.py",
@@ -851,7 +671,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 19,
-      "community_name": "write_game_log",
+      "community_name": "write_pgn",
       "file_type": "code",
       "norm_label": "test_export_pgn_and_move_log_button_use_the_live_board()",
       "source_file": "tests/test_board.py",
@@ -863,7 +683,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 19,
-      "community_name": "write_game_log",
+      "community_name": "write_pgn",
       "file_type": "code",
       "norm_label": "test_game_log_records_jev_confidence_for_jev_moves()",
       "source_file": "tests/test_board.py",
@@ -875,7 +695,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 19,
-      "community_name": "write_game_log",
+      "community_name": "write_pgn",
       "file_type": "code",
       "norm_label": "test_game_log_records_stockfish_top_moves_and_jev_recommendations()",
       "source_file": "tests/test_board.py",
@@ -887,7 +707,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 19,
-      "community_name": "write_game_log",
+      "community_name": "write_pgn",
       "file_type": "code",
       "norm_label": "test_jev_chooses_from_every_legal_move_for_current_fen()",
       "source_file": "tests/test_board.py",
@@ -899,7 +719,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 19,
-      "community_name": "write_game_log",
+      "community_name": "write_pgn",
       "file_type": "code",
       "norm_label": "test_jev_failure_is_shown_without_changing_the_board()",
       "source_file": "tests/test_board.py",
@@ -911,23 +731,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 19,
-      "community_name": "write_game_log",
+      "community_name": "write_pgn",
       "file_type": "code",
       "norm_label": "test_jev_requires_api_key_and_rejects_an_illegal_answer()",
       "source_file": "tests/test_board.py",
       "source_location": "L224"
-    },
-    {
-      "id": "tests_test_board_test_manual_save_unfinished_game_matches_schema_and_keeps_each_save",
-      "label": "test_manual_save_unfinished_game_matches_schema_and_keeps_each_save()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 19,
-      "community_name": "write_game_log",
-      "file_type": "code",
-      "norm_label": "test_manual_save_unfinished_game_matches_schema_and_keeps_each_save()",
-      "source_file": "tests/test_board.py",
-      "source_location": "L2246"
     },
     {
       "id": "tests_test_board_test_pgn_headers_use_game_players_and_date",
@@ -935,35 +743,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 19,
-      "community_name": "write_game_log",
+      "community_name": "write_pgn",
       "file_type": "code",
       "norm_label": "test_pgn_headers_use_game_players_and_date()",
       "source_file": "tests/test_board.py",
       "source_location": "L2359"
-    },
-    {
-      "id": "tests_test_board_test_save_game_records_jev_confidence_and_evaluation_in_saved_copy",
-      "label": "test_save_game_records_jev_confidence_and_evaluation_in_saved_copy()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 19,
-      "community_name": "write_game_log",
-      "file_type": "code",
-      "norm_label": "test_save_game_records_jev_confidence_and_evaluation_in_saved_copy()",
-      "source_file": "tests/test_board.py",
-      "source_location": "L2319"
-    },
-    {
-      "id": "tests_test_board_test_undo_during_async_log_write_rewrites_the_current_position",
-      "label": "test_undo_during_async_log_write_rewrites_the_current_position()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 19,
-      "community_name": "write_game_log",
-      "file_type": "code",
-      "norm_label": "test_undo_during_async_log_write_rewrites_the_current_position()",
-      "source_file": "tests/test_board.py",
-      "source_location": "L1472"
     },
     {
       "id": "tests_test_board_test_write_pgn_uses_save_filename_convention",
@@ -971,11 +755,23 @@
       "_callable": true,
       "_origin": "ast",
       "community": 19,
-      "community_name": "write_game_log",
+      "community_name": "write_pgn",
       "file_type": "code",
       "norm_label": "test_write_pgn_uses_save_filename_convention()",
       "source_file": "tests/test_board.py",
       "source_location": "L835"
+    },
+    {
+      "id": "src_game_log_write_game_log",
+      "label": "write_game_log()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 2,
+      "community_name": ".sync",
+      "file_type": "code",
+      "norm_label": "write_game_log()",
+      "source_file": "src/game/log.py",
+      "source_location": "L31"
     },
     {
       "id": "src_ui_board_view_boardview_analyse_position",
@@ -1518,6 +1314,30 @@
       "source_location": "L384"
     },
     {
+      "id": "tests_test_board_test_save_game_records_jev_confidence_and_evaluation_in_saved_copy",
+      "label": "test_save_game_records_jev_confidence_and_evaluation_in_saved_copy()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 2,
+      "community_name": ".sync",
+      "file_type": "code",
+      "norm_label": "test_save_game_records_jev_confidence_and_evaluation_in_saved_copy()",
+      "source_file": "tests/test_board.py",
+      "source_location": "L2319"
+    },
+    {
+      "id": "tests_test_board_test_undo_during_async_log_write_rewrites_the_current_position",
+      "label": "test_undo_during_async_log_write_rewrites_the_current_position()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 2,
+      "community_name": ".sync",
+      "file_type": "code",
+      "norm_label": "test_undo_during_async_log_write_rewrites_the_current_position()",
+      "source_file": "tests/test_board.py",
+      "source_location": "L1472"
+    },
+    {
       "id": "scripts_plot_jev_analysis_confidence_cpl_points",
       "label": "confidence_cpl_points()",
       "_callable": true,
@@ -1563,7 +1383,7 @@
       "file_type": "code",
       "norm_label": "main()",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L640"
+      "source_location": "L642"
     },
     {
       "id": "scripts_plot_jev_analysis_print_summary",
@@ -1575,7 +1395,7 @@
       "file_type": "code",
       "norm_label": "print_summary()",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L624"
+      "source_location": "L626"
     },
     {
       "id": "scripts_plot_jev_analysis_spearman",
@@ -1708,6 +1528,174 @@
       "norm_label": ".pawn_evals()",
       "source_file": "scripts/plot_jev_analysis.py",
       "source_location": "L88"
+    },
+    {
+      "id": "src_game_controller_best_move_position",
+      "label": "best_move_position()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 24,
+      "community_name": "test_analysis_state.py",
+      "file_type": "code",
+      "norm_label": "best_move_position()",
+      "source_file": "src/game/controller.py",
+      "source_location": "L21"
+    },
+    {
+      "id": "src_ui_analysis_state_analysis_snapshot",
+      "label": "analysis_snapshot()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 24,
+      "community_name": "test_analysis_state.py",
+      "file_type": "code",
+      "norm_label": "analysis_snapshot()",
+      "source_file": "src/ui/analysis_state.py",
+      "source_location": "L28"
+    },
+    {
+      "id": "src_ui_analysis_state_decode_score",
+      "label": "decode_score()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 24,
+      "community_name": "test_analysis_state.py",
+      "file_type": "code",
+      "norm_label": "decode_score()",
+      "source_file": "src/ui/analysis_state.py",
+      "source_location": "L15"
+    },
+    {
+      "id": "src_ui_analysis_state_encode_score",
+      "label": "encode_score()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 24,
+      "community_name": "test_analysis_state.py",
+      "file_type": "code",
+      "norm_label": "encode_score()",
+      "source_file": "src/ui/analysis_state.py",
+      "source_location": "L9"
+    },
+    {
+      "id": "src_ui_analysis_state_restore_analysis",
+      "label": "restore_analysis()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 24,
+      "community_name": "test_analysis_state.py",
+      "file_type": "code",
+      "norm_label": "restore_analysis()",
+      "source_file": "src/ui/analysis_state.py",
+      "source_location": "L68"
+    },
+    {
+      "id": "tests_test_analysis_state_test_analysis_score_survives_json_round_trip",
+      "label": "test_analysis_score_survives_json_round_trip()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 24,
+      "community_name": "test_analysis_state.py",
+      "file_type": "code",
+      "norm_label": "test_analysis_score_survives_json_round_trip()",
+      "source_file": "tests/test_analysis_state.py",
+      "source_location": "L17"
+    },
+    {
+      "id": "tests_test_analysis_state_test_best_post_move_evaluation_survives_restore_without_engine_calls",
+      "label": "test_best_post_move_evaluation_survives_restore_without_engine_calls()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 24,
+      "community_name": "test_analysis_state.py",
+      "file_type": "code",
+      "norm_label": "test_best_post_move_evaluation_survives_restore_without_engine_calls()",
+      "source_file": "tests/test_analysis_state.py",
+      "source_location": "L101"
+    },
+    {
+      "id": "tests_test_analysis_state_test_invalid_saved_analysis_is_ignored",
+      "label": "test_invalid_saved_analysis_is_ignored()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 24,
+      "community_name": "test_analysis_state.py",
+      "file_type": "code",
+      "norm_label": "test_invalid_saved_analysis_is_ignored()",
+      "source_file": "tests/test_analysis_state.py",
+      "source_location": "L175"
+    },
+    {
+      "id": "tests_test_analysis_state_test_page_restore_reuses_analysis_and_computes_only_missing_entries",
+      "label": "test_page_restore_reuses_analysis_and_computes_only_missing_entries()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 24,
+      "community_name": "test_analysis_state.py",
+      "file_type": "code",
+      "norm_label": "test_page_restore_reuses_analysis_and_computes_only_missing_entries()",
+      "source_file": "tests/test_analysis_state.py",
+      "source_location": "L126"
+    },
+    {
+      "id": "tests_test_analysis_state_test_restored_analysis_accepts_snapshots_without_redo_entries",
+      "label": "test_restored_analysis_accepts_snapshots_without_redo_entries()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 24,
+      "community_name": "test_analysis_state.py",
+      "file_type": "code",
+      "norm_label": "test_restored_analysis_accepts_snapshots_without_redo_entries()",
+      "source_file": "tests/test_analysis_state.py",
+      "source_location": "L69"
+    },
+    {
+      "id": "tests_test_analysis_state_test_restored_analysis_ignores_snapshot_redo_mismatch",
+      "label": "test_restored_analysis_ignores_snapshot_redo_mismatch()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 24,
+      "community_name": "test_analysis_state.py",
+      "file_type": "code",
+      "norm_label": "test_restored_analysis_ignores_snapshot_redo_mismatch()",
+      "source_file": "tests/test_analysis_state.py",
+      "source_location": "L84"
+    },
+    {
+      "id": "tests_test_analysis_state_test_restored_analysis_preserves_claimed_draw_evaluation",
+      "label": "test_restored_analysis_preserves_claimed_draw_evaluation()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 24,
+      "community_name": "test_analysis_state.py",
+      "file_type": "code",
+      "norm_label": "test_restored_analysis_preserves_claimed_draw_evaluation()",
+      "source_file": "tests/test_analysis_state.py",
+      "source_location": "L21"
+    },
+    {
+      "id": "tests_test_analysis_state_test_restored_analysis_preserves_jev_predictions",
+      "label": "test_restored_analysis_preserves_jev_predictions()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 24,
+      "community_name": "test_analysis_state.py",
+      "file_type": "code",
+      "norm_label": "test_restored_analysis_preserves_jev_predictions()",
+      "source_file": "tests/test_analysis_state.py",
+      "source_location": "L35"
+    },
+    {
+      "id": "tests_test_analysis_state_test_restored_analysis_preserves_jev_predictions_for_redo_continuation",
+      "label": "test_restored_analysis_preserves_jev_predictions_for_redo_continuation()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 24,
+      "community_name": "test_analysis_state.py",
+      "file_type": "code",
+      "norm_label": "test_restored_analysis_preserves_jev_predictions_for_redo_continuation()",
+      "source_file": "tests/test_analysis_state.py",
+      "source_location": "L48"
     },
     {
       "id": "src_ui_analysis_confidence_chart_svg",
@@ -2202,6 +2190,18 @@
       "source_location": "L2219"
     },
     {
+      "id": "tests_test_board_test_manual_save_unfinished_game_matches_schema_and_keeps_each_save",
+      "label": "test_manual_save_unfinished_game_matches_schema_and_keeps_each_save()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "test_board.py",
+      "file_type": "code",
+      "norm_label": "test_manual_save_unfinished_game_matches_schema_and_keeps_each_save()",
+      "source_file": "tests/test_board.py",
+      "source_location": "L2246"
+    },
+    {
       "id": "tests_test_board_test_move_analysis_cache_distinguishes_history_and_clears_on_replacement",
       "label": "test_move_analysis_cache_distinguishes_history_and_clears_on_replacement()",
       "_callable": true,
@@ -2667,7 +2667,7 @@
       "file_type": "code",
       "norm_label": "_axis_title()",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L409"
+      "source_location": "L411"
     },
     {
       "id": "scripts_plot_jev_analysis_final_marker",
@@ -2679,7 +2679,7 @@
       "file_type": "code",
       "norm_label": "_final_marker()",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L426"
+      "source_location": "L428"
     },
     {
       "id": "scripts_plot_jev_analysis_game_handles_labels",
@@ -2691,7 +2691,7 @@
       "file_type": "code",
       "norm_label": "game_handles_labels()",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L431"
+      "source_location": "L433"
     },
     {
       "id": "scripts_plot_jev_analysis_gameseries_confidences",
@@ -2751,7 +2751,7 @@
       "file_type": "code",
       "norm_label": "_glow_line()",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L419"
+      "source_location": "L421"
     },
     {
       "id": "scripts_plot_jev_analysis_legend",
@@ -2763,7 +2763,7 @@
       "file_type": "code",
       "norm_label": "_legend()",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L604"
+      "source_location": "L606"
     },
     {
       "id": "scripts_plot_jev_analysis_panel_footer",
@@ -2775,7 +2775,7 @@
       "file_type": "code",
       "norm_label": "_panel_footer()",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L404"
+      "source_location": "L406"
     },
     {
       "id": "scripts_plot_jev_analysis_panel_header",
@@ -2799,7 +2799,7 @@
       "file_type": "code",
       "norm_label": "plot_confidence()",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L445"
+      "source_location": "L447"
     },
     {
       "id": "scripts_plot_jev_analysis_plot_confidence_loss",
@@ -2811,7 +2811,7 @@
       "file_type": "code",
       "norm_label": "plot_confidence_loss()",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L547"
+      "source_location": "L549"
     },
     {
       "id": "scripts_plot_jev_analysis_plot_evaluations",
@@ -2823,7 +2823,7 @@
       "file_type": "code",
       "norm_label": "plot_evaluations()",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L474"
+      "source_location": "L476"
     },
     {
       "id": "scripts_plot_jev_analysis_style_axes",
@@ -2847,7 +2847,7 @@
       "file_type": "code",
       "norm_label": "_y_axis_title()",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L414"
+      "source_location": "L416"
     },
     {
       "id": "src_game_position_position_claim_draw",
@@ -3219,7 +3219,7 @@
       "file_type": "code",
       "norm_label": "test_binned_medians_evenly_chunks_sorted_points()",
       "source_file": "tests/test_plot_jev_analysis.py",
-      "source_location": "L326"
+      "source_location": "L345"
     },
     {
       "id": "tests_test_plot_jev_analysis_test_build_series_keeps_moves_without_confidence",
@@ -3303,7 +3303,7 @@
       "file_type": "code",
       "norm_label": "test_correlation_speaks_of_confidence_and_excludes_mate_decisions()",
       "source_file": "tests/test_plot_jev_analysis.py",
-      "source_location": "L334"
+      "source_location": "L353"
     },
     {
       "id": "tests_test_plot_jev_analysis_test_eval_zones_shade_above_and_below_zero",
@@ -3387,7 +3387,19 @@
       "file_type": "code",
       "norm_label": "test_main_writes_three_png_charts()",
       "source_file": "tests/test_plot_jev_analysis.py",
-      "source_location": "L352"
+      "source_location": "L371"
+    },
+    {
+      "id": "tests_test_plot_jev_analysis_test_panel_header_puts_a_bold_title_on_top",
+      "label": "test_panel_header_puts_a_bold_title_on_top()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "test_plot_jev_analysis.py",
+      "file_type": "code",
+      "norm_label": "test_panel_header_puts_a_bold_title_on_top()",
+      "source_file": "tests/test_plot_jev_analysis.py",
+      "source_location": "L311"
     },
     {
       "id": "tests_test_plot_jev_analysis_test_panels_have_no_offset_shadow_rectangle",
@@ -3483,7 +3495,7 @@
       "file_type": "code",
       "norm_label": "test_spearman_detects_monotonic_and_tied_rankings()",
       "source_file": "tests/test_plot_jev_analysis.py",
-      "source_location": "L315"
+      "source_location": "L334"
     },
     {
       "id": "tests_test_plot_jev_analysis_write_records",
@@ -3656,28 +3668,6 @@
       "source_location": ""
     },
     {
-      "id": "src_ui_analysis_state",
-      "label": "analysis_state.py",
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "board.py",
-      "file_type": "code",
-      "norm_label": "analysis_state.py",
-      "source_file": "src/ui/analysis_state.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_ui_analysis_state_py_score",
-      "label": "Score",
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "board.py",
-      "file_type": "code",
-      "norm_label": "score",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
       "id": "src_ui_board",
       "label": "board.py",
       "_origin": "ast",
@@ -3709,39 +3699,6 @@
       "norm_label": "board_view.py",
       "source_file": "src/ui/board_view.py",
       "source_location": "L1"
-    },
-    {
-      "id": "tests_test_analysis_state",
-      "label": "test_analysis_state.py",
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "board.py",
-      "file_type": "code",
-      "norm_label": "test_analysis_state.py",
-      "source_file": "tests/test_analysis_state.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "tests_test_analysis_state_py_parametrize",
-      "label": "parametrize",
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "board.py",
-      "file_type": "code",
-      "norm_label": "parametrize",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "src_game_controller_rationale_22",
-      "label": "Apply the best alternative to the actual position before the last move.",
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "board.py",
-      "file_type": "rationale",
-      "norm_label": "apply the best alternative to the actual position before the last move.",
-      "source_file": "src/game/controller.py",
-      "source_location": "L22"
     },
     {
       "id": "src_ui_analysis_rationale_6",
@@ -3866,7 +3823,7 @@
       "label": "Color",
       "_origin": "ast",
       "community": 19,
-      "community_name": "write_game_log",
+      "community_name": "write_pgn",
       "file_type": "code",
       "norm_label": "color",
       "source_file": "",
@@ -3877,7 +3834,7 @@
       "label": "log.py",
       "_origin": "ast",
       "community": 19,
-      "community_name": "write_game_log",
+      "community_name": "write_pgn",
       "file_type": "code",
       "norm_label": "log.py",
       "source_file": "src/game/log.py",
@@ -3888,20 +3845,9 @@
       "label": "Board",
       "_origin": "ast",
       "community": 19,
-      "community_name": "write_game_log",
+      "community_name": "write_pgn",
       "file_type": "code",
       "norm_label": "board",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "src_game_log_py_move",
-      "label": "Move",
-      "_origin": "ast",
-      "community": 19,
-      "community_name": "write_game_log",
-      "file_type": "code",
-      "norm_label": "move",
       "source_file": "",
       "source_location": ""
     },
@@ -3910,7 +3856,7 @@
       "label": "Path",
       "_origin": "ast",
       "community": 19,
-      "community_name": "write_game_log",
+      "community_name": "write_pgn",
       "file_type": "code",
       "norm_label": "path",
       "source_file": "",
@@ -3921,7 +3867,7 @@
       "label": "fixture",
       "_origin": "ast",
       "community": 19,
-      "community_name": "write_game_log",
+      "community_name": "write_pgn",
       "file_type": "code",
       "norm_label": "fixture",
       "source_file": "",
@@ -3932,7 +3878,7 @@
       "label": "MonkeyPatch",
       "_origin": "ast",
       "community": 19,
-      "community_name": "write_game_log",
+      "community_name": "write_pgn",
       "file_type": "code",
       "norm_label": "monkeypatch",
       "source_file": "",
@@ -3943,9 +3889,20 @@
       "label": "Path",
       "_origin": "ast",
       "community": 19,
-      "community_name": "write_game_log",
+      "community_name": "write_pgn",
       "file_type": "code",
       "norm_label": "path",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "src_game_log_py_move",
+      "label": "Move",
+      "_origin": "ast",
+      "community": 2,
+      "community_name": ".sync",
+      "file_type": "code",
+      "norm_label": "move",
       "source_file": "",
       "source_location": ""
     },
@@ -4060,7 +4017,7 @@
       "source_location": "L336"
     },
     {
-      "id": "scripts_plot_jev_analysis_rationale_625",
+      "id": "scripts_plot_jev_analysis_rationale_627",
       "label": "Console companion: what the charts say, per game and overall.",
       "_origin": "ast",
       "community": 20,
@@ -4068,7 +4025,7 @@
       "file_type": "rationale",
       "norm_label": "console companion: what the charts say, per game and overall.",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L625"
+      "source_location": "L627"
     },
     {
       "id": "scripts_plot_jev_analysis",
@@ -4201,6 +4158,61 @@
       "norm_label": "move numbers and pawn evaluations (jev's view); decisions beyond the pawn scale...",
       "source_file": "scripts/plot_jev_analysis.py",
       "source_location": "L89"
+    },
+    {
+      "id": "src_ui_analysis_state",
+      "label": "analysis_state.py",
+      "_origin": "ast",
+      "community": 24,
+      "community_name": "test_analysis_state.py",
+      "file_type": "code",
+      "norm_label": "analysis_state.py",
+      "source_file": "src/ui/analysis_state.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_ui_analysis_state_py_score",
+      "label": "Score",
+      "_origin": "ast",
+      "community": 24,
+      "community_name": "test_analysis_state.py",
+      "file_type": "code",
+      "norm_label": "score",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "tests_test_analysis_state",
+      "label": "test_analysis_state.py",
+      "_origin": "ast",
+      "community": 24,
+      "community_name": "test_analysis_state.py",
+      "file_type": "code",
+      "norm_label": "test_analysis_state.py",
+      "source_file": "tests/test_analysis_state.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "tests_test_analysis_state_py_parametrize",
+      "label": "parametrize",
+      "_origin": "ast",
+      "community": 24,
+      "community_name": "test_analysis_state.py",
+      "file_type": "code",
+      "norm_label": "parametrize",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "src_game_controller_rationale_22",
+      "label": "Apply the best alternative to the actual position before the last move.",
+      "_origin": "ast",
+      "community": 24,
+      "community_name": "test_analysis_state.py",
+      "file_type": "rationale",
+      "norm_label": "apply the best alternative to the actual position before the last move.",
+      "source_file": "src/game/controller.py",
+      "source_location": "L22"
     },
     {
       "id": "tests_test_board",
@@ -4346,7 +4358,7 @@
       "source_location": "L376"
     },
     {
-      "id": "scripts_plot_jev_analysis_rationale_420",
+      "id": "scripts_plot_jev_analysis_rationale_422",
       "label": "Line with the app's soft glow (evaluation-chart drop-shadow look).",
       "_origin": "ast",
       "community": 5,
@@ -4354,10 +4366,10 @@
       "file_type": "rationale",
       "norm_label": "line with the app's soft glow (evaluation-chart drop-shadow look).",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L420"
+      "source_location": "L422"
     },
     {
-      "id": "scripts_plot_jev_analysis_rationale_427",
+      "id": "scripts_plot_jev_analysis_rationale_429",
       "label": "chart-last-point: filled dot with a chart-background ring.",
       "_origin": "ast",
       "community": 5,
@@ -4365,10 +4377,10 @@
       "file_type": "rationale",
       "norm_label": "chart-last-point: filled dot with a chart-background ring.",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L427"
+      "source_location": "L429"
     },
     {
-      "id": "scripts_plot_jev_analysis_rationale_446",
+      "id": "scripts_plot_jev_analysis_rationale_448",
       "label": "Plot 1 - Jev's confidence (0-100%) after each of its moves, one line per game.",
       "_origin": "ast",
       "community": 5,
@@ -4376,10 +4388,10 @@
       "file_type": "rationale",
       "norm_label": "plot 1 - jev's confidence (0-100%) after each of its moves, one line per game.",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L446"
+      "source_location": "L448"
     },
     {
-      "id": "scripts_plot_jev_analysis_rationale_475",
+      "id": "scripts_plot_jev_analysis_rationale_477",
       "label": "Plot 2 - Stockfish's pawn evaluation after each of Jev's moves (Jev's\u2026",
       "_origin": "ast",
       "community": 5,
@@ -4387,10 +4399,10 @@
       "file_type": "rationale",
       "norm_label": "plot 2 - stockfish's pawn evaluation after each of jev's moves (jev's...",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L475"
+      "source_location": "L477"
     },
     {
-      "id": "scripts_plot_jev_analysis_rationale_548",
+      "id": "scripts_plot_jev_analysis_rationale_550",
       "label": "Plot 3 - centipawn loss of every Jev decision against its confidence.",
       "_origin": "ast",
       "community": 5,
@@ -4398,10 +4410,10 @@
       "file_type": "rationale",
       "norm_label": "plot 3 - centipawn loss of every jev decision against its confidence.",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L548"
+      "source_location": "L550"
     },
     {
-      "id": "scripts_plot_jev_analysis_rationale_605",
+      "id": "scripts_plot_jev_analysis_rationale_607",
       "label": "Legend strip above the panel so data lines are never covered.",
       "_origin": "ast",
       "community": 5,
@@ -4409,7 +4421,7 @@
       "file_type": "rationale",
       "norm_label": "legend strip above the panel so data lines are never covered.",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L605"
+      "source_location": "L607"
     },
     {
       "id": "scripts_plot_jev_analysis_rationale_72",
@@ -5179,7 +5191,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L650",
+      "source_location": "L652",
       "weight": 1.0
     },
     {
@@ -5191,7 +5203,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L650",
+      "source_location": "L652",
       "weight": 1.0
     },
     {
@@ -5203,7 +5215,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L655",
+      "source_location": "L657",
       "weight": 1.0
     },
     {
@@ -5275,7 +5287,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L452",
+      "source_location": "L454",
       "weight": 1.0
     },
     {
@@ -5287,7 +5299,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L460",
+      "source_location": "L462",
       "weight": 1.0
     },
     {
@@ -5299,7 +5311,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L461",
+      "source_location": "L463",
       "weight": 1.0
     },
     {
@@ -5311,7 +5323,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L463",
+      "source_location": "L465",
       "weight": 1.0
     },
     {
@@ -5323,7 +5335,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L463",
+      "source_location": "L465",
       "weight": 1.0
     },
     {
@@ -5335,7 +5347,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L464",
+      "source_location": "L466",
       "weight": 1.0
     },
     {
@@ -5347,7 +5359,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L467",
+      "source_location": "L469",
       "weight": 1.0
     },
     {
@@ -5359,7 +5371,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L469",
+      "source_location": "L471",
       "weight": 1.0
     },
     {
@@ -5371,7 +5383,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L559",
+      "source_location": "L561",
       "weight": 1.0
     },
     {
@@ -5383,36 +5395,12 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L574",
+      "source_location": "L576",
       "weight": 1.0
     },
     {
       "source": "scripts_plot_jev_analysis_plot_confidence_loss",
       "target": "scripts_plot_jev_analysis_confidence_cpl_points",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L579",
-      "weight": 1.0
-    },
-    {
-      "source": "scripts_plot_jev_analysis_plot_confidence_loss",
-      "target": "scripts_plot_jev_analysis_correlation",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L580",
-      "weight": 1.0
-    },
-    {
-      "source": "scripts_plot_jev_analysis_plot_confidence_loss",
-      "target": "scripts_plot_jev_analysis_game_handles_labels",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -5424,7 +5412,7 @@
     },
     {
       "source": "scripts_plot_jev_analysis_plot_confidence_loss",
-      "target": "scripts_plot_jev_analysis_legend",
+      "target": "scripts_plot_jev_analysis_correlation",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -5436,6 +5424,30 @@
     },
     {
       "source": "scripts_plot_jev_analysis_plot_confidence_loss",
+      "target": "scripts_plot_jev_analysis_game_handles_labels",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "scripts/plot_jev_analysis.py",
+      "source_location": "L583",
+      "weight": 1.0
+    },
+    {
+      "source": "scripts_plot_jev_analysis_plot_confidence_loss",
+      "target": "scripts_plot_jev_analysis_legend",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "scripts/plot_jev_analysis.py",
+      "source_location": "L584",
+      "weight": 1.0
+    },
+    {
+      "source": "scripts_plot_jev_analysis_plot_confidence_loss",
       "target": "scripts_plot_jev_analysis_panel_header",
       "relation": "calls",
       "_origin": "ast",
@@ -5443,24 +5455,12 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L593",
+      "source_location": "L595",
       "weight": 1.0
     },
     {
       "source": "scripts_plot_jev_analysis_plot_confidence_loss",
       "target": "scripts_plot_jev_analysis_panel_footer",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L596",
-      "weight": 1.0
-    },
-    {
-      "source": "scripts_plot_jev_analysis_plot_confidence_loss",
-      "target": "scripts_plot_jev_analysis_axis_title",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -5472,6 +5472,18 @@
     },
     {
       "source": "scripts_plot_jev_analysis_plot_confidence_loss",
+      "target": "scripts_plot_jev_analysis_axis_title",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "scripts/plot_jev_analysis.py",
+      "source_location": "L600",
+      "weight": 1.0
+    },
+    {
+      "source": "scripts_plot_jev_analysis_plot_confidence_loss",
       "target": "scripts_plot_jev_analysis_y_axis_title",
       "relation": "calls",
       "_origin": "ast",
@@ -5479,7 +5491,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L599",
+      "source_location": "L601",
       "weight": 1.0
     },
     {
@@ -5491,7 +5503,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L487",
+      "source_location": "L489",
       "weight": 1.0
     },
     {
@@ -5503,7 +5515,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L492",
+      "source_location": "L494",
       "weight": 1.0
     },
     {
@@ -5515,7 +5527,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L498",
+      "source_location": "L500",
       "weight": 1.0
     },
     {
@@ -5527,7 +5539,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L508",
+      "source_location": "L510",
       "weight": 1.0
     },
     {
@@ -5539,7 +5551,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L519",
+      "source_location": "L521",
       "weight": 1.0
     },
     {
@@ -5551,7 +5563,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L521",
+      "source_location": "L523",
       "weight": 1.0
     },
     {
@@ -5563,7 +5575,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L521",
+      "source_location": "L523",
       "weight": 1.0
     },
     {
@@ -5575,7 +5587,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L536",
+      "source_location": "L538",
       "weight": 1.0
     },
     {
@@ -5587,7 +5599,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L539",
+      "source_location": "L541",
       "weight": 1.0
     },
     {
@@ -5599,7 +5611,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L541",
+      "source_location": "L543",
       "weight": 1.0
     },
     {
@@ -5611,7 +5623,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L542",
+      "source_location": "L544",
       "weight": 1.0
     },
     {
@@ -5623,7 +5635,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L633",
+      "source_location": "L635",
       "weight": 1.0
     },
     {
@@ -5635,7 +5647,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L634",
+      "source_location": "L636",
       "weight": 1.0
     },
     {
@@ -8899,7 +8911,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/test_plot_jev_analysis.py",
-      "source_location": "L335",
+      "source_location": "L354",
       "weight": 1.0
     },
     {
@@ -8911,7 +8923,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/test_plot_jev_analysis.py",
-      "source_location": "L337",
+      "source_location": "L356",
       "weight": 1.0
     },
     {
@@ -9055,7 +9067,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/test_plot_jev_analysis.py",
-      "source_location": "L353",
+      "source_location": "L372",
       "weight": 1.0
     },
     {
@@ -9067,7 +9079,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/test_plot_jev_analysis.py",
-      "source_location": "L355",
+      "source_location": "L374",
       "weight": 1.0
     },
     {
@@ -9079,7 +9091,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/test_plot_jev_analysis.py",
-      "source_location": "L364",
+      "source_location": "L383",
       "weight": 1.0
     },
     {
@@ -9091,7 +9103,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/test_plot_jev_analysis.py",
-      "source_location": "L367",
+      "source_location": "L386",
       "weight": 1.0
     },
     {
@@ -9547,7 +9559,7 @@
       "confidence_score": 1.0,
       "context": "generic_arg",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L431",
+      "source_location": "L433",
       "weight": 1.0
     },
     {
@@ -9559,7 +9571,7 @@
       "confidence_score": 1.0,
       "context": "generic_arg",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L445",
+      "source_location": "L447",
       "weight": 1.0
     },
     {
@@ -9571,7 +9583,7 @@
       "confidence_score": 1.0,
       "context": "generic_arg",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L547",
+      "source_location": "L549",
       "weight": 1.0
     },
     {
@@ -9583,7 +9595,7 @@
       "confidence_score": 1.0,
       "context": "generic_arg",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L474",
+      "source_location": "L476",
       "weight": 1.0
     },
     {
@@ -9595,7 +9607,7 @@
       "confidence_score": 1.0,
       "context": "generic_arg",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L624",
+      "source_location": "L626",
       "weight": 1.0
     },
     {
@@ -10447,7 +10459,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L445",
+      "source_location": "L447",
       "weight": 1.0
     },
     {
@@ -10459,7 +10471,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L547",
+      "source_location": "L549",
       "weight": 1.0
     },
     {
@@ -10471,7 +10483,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L474",
+      "source_location": "L476",
       "weight": 1.0
     },
     {
@@ -11382,7 +11394,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L404",
+      "source_location": "L406",
       "weight": 1.0
     },
     {
@@ -11393,7 +11405,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L409",
+      "source_location": "L411",
       "weight": 1.0
     },
     {
@@ -11404,7 +11416,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L414",
+      "source_location": "L416",
       "weight": 1.0
     },
     {
@@ -11415,7 +11427,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L419",
+      "source_location": "L421",
       "weight": 1.0
     },
     {
@@ -11426,7 +11438,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L426",
+      "source_location": "L428",
       "weight": 1.0
     },
     {
@@ -11437,7 +11449,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L431",
+      "source_location": "L433",
       "weight": 1.0
     },
     {
@@ -11459,7 +11471,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L604",
+      "source_location": "L606",
       "weight": 1.0
     },
     {
@@ -11470,7 +11482,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L624",
+      "source_location": "L626",
       "weight": 1.0
     },
     {
@@ -11481,7 +11493,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L640",
+      "source_location": "L642",
       "weight": 1.0
     },
     {
@@ -13334,29 +13346,18 @@
     },
     {
       "source": "tests_test_plot_jev_analysis",
+      "target": "tests_test_plot_jev_analysis_test_panel_header_puts_a_bold_title_on_top",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "tests/test_plot_jev_analysis.py",
+      "source_location": "L311",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_test_plot_jev_analysis",
       "target": "tests_test_plot_jev_analysis_test_spearman_detects_monotonic_and_tied_rankings",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "tests/test_plot_jev_analysis.py",
-      "source_location": "L315",
-      "weight": 1.0
-    },
-    {
-      "source": "tests_test_plot_jev_analysis",
-      "target": "tests_test_plot_jev_analysis_test_binned_medians_evenly_chunks_sorted_points",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "tests/test_plot_jev_analysis.py",
-      "source_location": "L326",
-      "weight": 1.0
-    },
-    {
-      "source": "tests_test_plot_jev_analysis",
-      "target": "tests_test_plot_jev_analysis_test_correlation_speaks_of_confidence_and_excludes_mate_decisions",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -13367,13 +13368,24 @@
     },
     {
       "source": "tests_test_plot_jev_analysis",
-      "target": "tests_test_plot_jev_analysis_test_main_writes_three_png_charts",
+      "target": "tests_test_plot_jev_analysis_test_binned_medians_evenly_chunks_sorted_points",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/test_plot_jev_analysis.py",
-      "source_location": "L352",
+      "source_location": "L345",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_test_plot_jev_analysis",
+      "target": "tests_test_plot_jev_analysis_test_correlation_speaks_of_confidence_and_excludes_mate_decisions",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "tests/test_plot_jev_analysis.py",
+      "source_location": "L353",
       "weight": 1.0
     },
     {
@@ -13385,6 +13397,17 @@
       "confidence_score": 1.0,
       "source_file": "tests/test_plot_jev_analysis.py",
       "source_location": "L36",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_test_plot_jev_analysis",
+      "target": "tests_test_plot_jev_analysis_test_main_writes_three_png_charts",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "tests/test_plot_jev_analysis.py",
+      "source_location": "L371",
       "weight": 1.0
     },
     {
@@ -14554,58 +14577,58 @@
       "weight": 1.0
     },
     {
-      "source": "scripts_plot_jev_analysis_rationale_420",
+      "source": "scripts_plot_jev_analysis_rationale_422",
       "target": "scripts_plot_jev_analysis_glow_line",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L420",
+      "source_location": "L422",
       "weight": 1.0
     },
     {
-      "source": "scripts_plot_jev_analysis_rationale_427",
+      "source": "scripts_plot_jev_analysis_rationale_429",
       "target": "scripts_plot_jev_analysis_final_marker",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L427",
+      "source_location": "L429",
       "weight": 1.0
     },
     {
-      "source": "scripts_plot_jev_analysis_rationale_446",
+      "source": "scripts_plot_jev_analysis_rationale_448",
       "target": "scripts_plot_jev_analysis_plot_confidence",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L446",
+      "source_location": "L448",
       "weight": 1.0
     },
     {
-      "source": "scripts_plot_jev_analysis_rationale_475",
+      "source": "scripts_plot_jev_analysis_rationale_477",
       "target": "scripts_plot_jev_analysis_plot_evaluations",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L475",
+      "source_location": "L477",
       "weight": 1.0
     },
     {
-      "source": "scripts_plot_jev_analysis_rationale_548",
+      "source": "scripts_plot_jev_analysis_rationale_550",
       "target": "scripts_plot_jev_analysis_plot_confidence_loss",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L548",
+      "source_location": "L550",
       "weight": 1.0
     },
     {
@@ -14620,25 +14643,25 @@
       "weight": 1.0
     },
     {
-      "source": "scripts_plot_jev_analysis_rationale_605",
+      "source": "scripts_plot_jev_analysis_rationale_607",
       "target": "scripts_plot_jev_analysis_legend",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L605",
+      "source_location": "L607",
       "weight": 1.0
     },
     {
-      "source": "scripts_plot_jev_analysis_rationale_625",
+      "source": "scripts_plot_jev_analysis_rationale_627",
       "target": "scripts_plot_jev_analysis_print_summary",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L625",
+      "source_location": "L627",
       "weight": 1.0
     },
     {
@@ -14974,7 +14997,7 @@
       "confidence_score": 0.85,
       "context": "collection",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L619",
+      "source_location": "L621",
       "weight": 1.0
     },
     {
@@ -14986,7 +15009,7 @@
       "confidence_score": 0.85,
       "context": "collection",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L620",
+      "source_location": "L622",
       "weight": 1.0
     },
     {
@@ -14998,7 +15021,7 @@
       "confidence_score": 0.85,
       "context": "collection",
       "source_file": "scripts/plot_jev_analysis.py",
-      "source_location": "L621",
+      "source_location": "L623",
       "weight": 1.0
     },
     {
@@ -15366,5 +15389,5 @@
       "source_file": "graphify-out/memory/query_20260926_072050_3361236b_yes_follow.md"
     }
   ],
-  "built_at_commit": "92df85277f89f588d5152a992acdc97fd6cbd585"
+  "built_at_commit": "086560a72e6291aa94e0af3acbfbc388c4cacdb5"
 }

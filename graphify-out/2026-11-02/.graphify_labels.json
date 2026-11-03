@@ -3,8 +3,8 @@
   "1": "board.py",
   "2": ".sync",
   "3": "test_board.py",
-  "4": "test_analysis_state.py",
-  "5": "plot_jev_analysis.py",
+  "4": "build_series",
+  "5": "GameSeries",
   "6": "Position",
   "7": "test_plot_jev_analysis.py",
   "8": "BoardView Interaction Flow",
@@ -18,5 +18,9 @@
   "16": "Application Stack",
   "17": "Repository-Only Scope",
   "18": "User-Facing README Policy",
-  "19": "write_game_log"
+  "19": "write_game_log",
+  "20": "correlation",
+  "21": "plot_jev_analysis.py",
+  "22": "centipawn_loss",
+  "23": ".pawn_evals"
 }

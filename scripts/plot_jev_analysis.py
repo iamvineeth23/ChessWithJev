@@ -393,12 +393,14 @@ def _style_axes(ax, *, x_ticks=None, y_ticks=None, y_labels=None) -> None:
 
 
 def _panel_header(figure, kicker: str, title: str, meta: str = '') -> None:
-    # Header sits high enough that the legend strip below never touches the title.
-    figure.text(0.094, 0.966, kicker.upper(), color=THEME['muted'], fontsize=10.5,
+    # Bold title leads the header; kicker + meta share the small row beneath it,
+    # both sitting clear of the legend strip anchored just above the panel.
+    figure.text(0.094, 0.966, title.upper(), color=THEME['green'], fontsize=17,
                 va='top', fontweight='bold')
-    figure.text(0.094, 0.924, title.upper(), color=THEME['green'], fontsize=17, va='top')
+    figure.text(0.094, 0.924, kicker.upper(), color=THEME['muted'], fontsize=10.5,
+                va='top', fontweight='bold')
     if meta:
-        figure.text(0.947, 0.966, meta.upper(), color=THEME['muted'], fontsize=9.5, va='top', ha='right')
+        figure.text(0.947, 0.924, meta.upper(), color=THEME['muted'], fontsize=9.5, va='top', ha='right')
 
 
 def _panel_footer(figure, left: str, right: str) -> None:

@@ -1,16 +1,16 @@
 # Graph Report - ChessWithJev  (2026-11-02)
 
 ## Corpus Check
-- 24 files · ~89,456 words
+- 24 files · ~89,347 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 409 nodes · 894 edges · 24 communities (16 shown, 8 thin omitted)
+- 410 nodes · 895 edges · 25 communities (17 shown, 8 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 34 edges (avg confidence: 0.88)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `92df8527`
+- Built from commit: `086560a7`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -34,11 +34,12 @@
 - Application Stack
 - Repository-Only Scope
 - User-Facing README Policy
-- write_game_log
+- write_pgn
 - correlation
 - plot_jev_analysis.py
 - centipawn_loss
 - .pawn_evals
+- test_analysis_state.py
 
 ## God Nodes (most connected - your core abstractions)
 1. `BoardView` - 114 edges
@@ -72,23 +73,23 @@
 - **BoardView UI Coordination** — graphify_out_memory_query_20260928_112254_c179070d_why_does_boardview_connect_board_view_tests_to_pos_boardview, graphify_out_memory_query_20260926_072013_3a4a3fd3_yes_follow_these_paths_position, graphify_out_memory_query_20260928_112254_c179070d_why_does_boardview_connect_board_view_tests_to_pos_gamecontroller, graphify_out_memory_query_20260926_072013_3a4a3fd3_yes_follow_these_paths_board_tests [EXTRACTED 1.00]
 - **Move Log Pipeline** — graphify_out_memory_query_20260926_072050_3361236b_yes_follow_move_submission, graphify_out_memory_query_20260926_072050_3361236b_yes_follow_position_move, graphify_out_memory_query_20260926_072050_3361236b_yes_follow_move_history, graphify_out_memory_query_20260926_072050_3361236b_yes_follow_move_log_tests [EXTRACTED 1.00]
 
-## Communities (24 total, 8 thin omitted)
+## Communities (25 total, 8 thin omitted)
 
 ### Community 0 - "GameController"
 Cohesion: 0.12
 Nodes (12): SimpleEngine, GameController, Board, Move, Score, test_controller_accepts_moves_from_any_caller(), test_history_reuses_analysis_without_loading_or_engine_calls(), test_move_analysis_reuses_played_option_and_preserves_mate_score() (+4 more)
 
 ### Community 1 - "board.py"
-Cohesion: 0.09
-Nodes (35): Piece, best_move_position(), Apply the best alternative to the actual position before the last move., stockfish_path(), latest_game_evaluations(), latest_game_players(), Path, Return each logged position as a balance percentage: Black -100 to White +100. (+27 more)
+Cohesion: 0.13
+Nodes (19): Piece, stockfish_path(), latest_game_evaluations(), latest_game_players(), Path, Return each logged position as a balance percentage: Black -100 to White +100., lock_window_aspect_ratio(), main() (+11 more)
 
 ### Community 2 - ".sync"
-Cohesion: 0.08
-Nodes (5): Board, Move, PieceType, Square, Keep the prev/next tab arrows in sync with the currently selected tab.
+Cohesion: 0.07
+Nodes (9): Move, write_game_log(), Board, Move, PieceType, Square, Keep the prev/next tab arrows in sync with the currently selected tab., test_save_game_records_jev_confidence_and_evaluation_in_saved_copy() (+1 more)
 
 ### Community 3 - "test_board.py"
 Cohesion: 0.06
-Nodes (71): confidence_chart_svg(), evaluation_chart_svg(), Return an SVG chart of Jev's confidence (0=0% to 1=100%) at each move it played., build_page(), game_snapshot(), page(), saved_game(), BoardView (+63 more)
+Nodes (72): confidence_chart_svg(), evaluation_chart_svg(), Return an SVG chart of Jev's confidence (0=0% to 1=100%) at each move it played., build_page(), game_snapshot(), page(), saved_game(), BoardView (+64 more)
 
 ### Community 4 - "build_series"
 Cohesion: 0.17
@@ -122,9 +123,9 @@ Nodes (3): mock_stockfish(), fixture, MonkeyPatch
 Cohesion: 0.33
 Nodes (6): ChessWithJev, Export PGN, Jev, Move Analysis, Setup Script, Stockfish
 
-### Community 19 - "write_game_log"
-Cohesion: 0.12
-Nodes (24): Color, export_pgn(), Board, Move, Path, write_game_log(), write_pgn(), prevent_game_log_writes() (+16 more)
+### Community 19 - "write_pgn"
+Cohesion: 0.13
+Nodes (19): Color, export_pgn(), Board, Path, write_pgn(), prevent_game_log_writes(), fixture, MonkeyPatch (+11 more)
 
 ### Community 20 - "correlation"
 Cohesion: 0.18
@@ -138,9 +139,13 @@ Nodes (9): binned_medians(), _import_matplotlib(), pawn_tick_step(), pawn_zero_f
 Cohesion: 0.20
 Nodes (10): centipawn_loss(), is_mate_driven(), mate_distance(), rank1_scores(), Engine score dict to centipawns; mate scores as +/- (10000 - 100*|n|) cp.…, Signed mate distance (plies to mate, 0 for mate_given); None when not mate-…, The rank-1 top-move's score dict and the played move's score dict., Best evaluated move minus played move (White perspective), floored at 0. The… (+2 more)
 
+### Community 24 - "test_analysis_state.py"
+Cohesion: 0.24
+Nodes (16): best_move_position(), Apply the best alternative to the actual position before the last move., analysis_snapshot(), decode_score(), encode_score(), Score, restore_analysis(), parametrize (+8 more)
+
 ## Knowledge Gaps
 - **12 isolated node(s):** `$schema`, `setup.sh script`, `Export PGN`, `Move Analysis`, `Setup Script` (+7 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 100 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 101 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **8 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Work-memory lessons
@@ -151,11 +156,11 @@ Nodes (10): centipawn_loss(), is_mate_driven(), mate_distance(), rank1_scores(),
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `BoardView` connect `test_board.py` to `GameController`, `board.py`, `.sync`, `Position`, `write_game_log`?**
-  _High betweenness centrality (0.164) - this node is a cross-community bridge._
-- **Why does `Position` connect `Position` to `GameController`, `board.py`, `test_board.py`, `write_game_log`?**
+- **Why does `BoardView` connect `test_board.py` to `GameController`, `board.py`, `.sync`, `Position`, `write_pgn`?**
+  _High betweenness centrality (0.163) - this node is a cross-community bridge._
+- **Why does `Position` connect `Position` to `GameController`, `board.py`, `test_board.py`, `write_pgn`?**
   _High betweenness centrality (0.062) - this node is a cross-community bridge._
-- **Why does `GameController` connect `GameController` to `write_game_log`, `board.py`, `test_board.py`, `Position`?**
+- **Why does `GameController` connect `GameController` to `write_pgn`, `board.py`, `test_board.py`, `Position`?**
   _High betweenness centrality (0.051) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `BoardView` (e.g. with `game_snapshot()` and `GameController`) actually correct?**
   _`BoardView` has 3 INFERRED edges - model-reasoned connections that need verification._

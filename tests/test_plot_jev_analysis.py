@@ -308,6 +308,25 @@ def test_panels_have_no_offset_shadow_rectangle(plots, monkeypatch, tmp_path):
     assert strays == []
 
 
+def test_panel_header_puts_a_bold_title_on_top(plots):
+    plots._import_matplotlib()
+    import matplotlib.pyplot as plt
+
+    fig = plt.figure()
+    plots._panel_header(fig, 'game analysis row', 'Jev confidence vs. cpl', meta='5 records')
+    try:
+        texts = {text.get_text(): text for text in fig.texts}
+        title = texts['JEV CONFIDENCE VS. CPL']
+        kicker = texts['GAME ANALYSIS ROW']
+        meta = texts['5 RECORDS']
+        assert title.get_fontweight() == 'bold'
+        assert title.get_color() == plots.THEME['green']
+        assert title.get_position()[1] > kicker.get_position()[1]   # title is the top line
+        assert meta.get_position()[1] == pytest.approx(kicker.get_position()[1])
+    finally:
+        plt.close(fig)
+
+
 # --------------------------------------------------------------------------- #
 # statistics helpers
 # --------------------------------------------------------------------------- #
