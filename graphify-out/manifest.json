@@ -36,9 +36,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1793557024.1952875,
-    "seen": 1793557060.030345,
-    "ast_hash": "44560f4893850eb126f0b532409f48ae",
+    "mtime": 1794247237.1166048,
+    "seen": 1794247242.073455,
+    "ast_hash": "b40c81d1afb513584a906b533a95d985",
     "semantic_hash": ""
   },
   "src/game/controller.py": {
@@ -144,39 +144,57 @@
     "semantic_hash": ""
   },
   "scripts/plot_jev_analysis.py": {
-    "mtime": 1793597487.0181348,
-    "seen": 1793597524.1749709,
-    "ast_hash": "f2fcd7a74aca9289086a4eec64a860b6",
+    "mtime": 1794254509.3067198,
+    "seen": 1794254526.691509,
+    "ast_hash": "3762d54839fbd6365800dead1c4dc3e0",
     "semantic_hash": ""
   },
   "tests/test_plot_jev_analysis.py": {
-    "mtime": 1793597512.6648915,
-    "seen": 1793597524.174985,
-    "ast_hash": "bbd8973658d9b45deec140fe2c0c0b95",
-    "semantic_hash": ""
-  },
-  "gamelog/jev-confidence-vs-cpl.png": {
-    "mtime": 1793597492.5261881,
-    "seen": 1793597524.1749918,
-    "ast_hash": "457b646fcbb5fd4d4aa28e6741f5372c",
-    "semantic_hash": ""
-  },
-  "gamelog/jev-confidence-vs-move-number.png": {
-    "mtime": 1793597492.2071912,
-    "seen": 1793597524.1749928,
-    "ast_hash": "5e7c0446e1f78512ee98d34063ede2a0",
-    "semantic_hash": ""
-  },
-  "gamelog/stockfish-eval-vs-move-number.png": {
-    "mtime": 1793597492.339282,
-    "seen": 1793597524.1749928,
-    "ast_hash": "74a569d6cd4aded3da298849798adda1",
+    "mtime": 1794254513.8158684,
+    "seen": 1794254526.691523,
+    "ast_hash": "01583585054e11fa6004b9af1ce00da3",
     "semantic_hash": ""
   },
   "x.png": {
     "mtime": 1793596370.7820494,
     "seen": 1793596979.577097,
     "ast_hash": "ac55eb8404fa32284fde34ce63e54588",
+    "semantic_hash": ""
+  },
+  "gamelog/jev-confidence-vs-cpl-random.png": {
+    "mtime": 1794254520.5987024,
+    "seen": 1794254526.69153,
+    "ast_hash": "7d7abc283abde302bc87e9a4919574d3",
+    "semantic_hash": ""
+  },
+  "gamelog/jev-confidence-vs-cpl-stockfish.png": {
+    "mtime": 1794254519.776248,
+    "seen": 1794254526.691531,
+    "ast_hash": "8872f986fef6f6c31b89c56ac02ddb29",
+    "semantic_hash": ""
+  },
+  "gamelog/jev-confidence-vs-move-number-random.png": {
+    "mtime": 1794254520.3862946,
+    "seen": 1794254526.6915321,
+    "ast_hash": "8f36f7f02102a0c6d14b7bc5f69a8189",
+    "semantic_hash": ""
+  },
+  "gamelog/jev-confidence-vs-move-number-stockfish.png": {
+    "mtime": 1794254519.4742067,
+    "seen": 1794254526.6915321,
+    "ast_hash": "836c527801bd0ff33eaa673a43fc46ca",
+    "semantic_hash": ""
+  },
+  "gamelog/stockfish-eval-vs-move-number-random.png": {
+    "mtime": 1794254520.488245,
+    "seen": 1794254526.691533,
+    "ast_hash": "1cd29031d5b92a142f30a6a2b46e9286",
+    "semantic_hash": ""
+  },
+  "gamelog/stockfish-eval-vs-move-number-stockfish.png": {
+    "mtime": 1794254519.6024344,
+    "seen": 1794254526.691534,
+    "ast_hash": "79c715a0536cc1238e9520f797f03a67",
     "semantic_hash": ""
   }
 }

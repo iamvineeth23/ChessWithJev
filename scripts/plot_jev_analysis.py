@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Generate analysis plots for recorded Jev vs Stockfish games.
+"""Generate analysis plots for recorded Jev games (selected via --player).
 
-Reads every game record in gamelog/rec (Jev move rows carry confidence,
-Stockfish's top moves and the played-move evaluation) and writes three themed
-PNG charts to the output directory:
+Requires --player to name Jev's opponent (human, random or stockfish); only
+games where Jev sat across that player are read from gamelog/rec (Jev move
+rows carry confidence, Stockfish's top moves and the played-move evaluation).
+Three themed PNG charts per opponent go to the output directory:
 
   1. jev-confidence-vs-move-number.png  - one confidence line per game.
   2. stockfish-eval-vs-move-number.png  - Stockfish's pawn evaluation after each
@@ -17,8 +18,12 @@ PNG charts to the output directory:
 Theme (colors, monospace type, hard panel shadow) mirrors src/ui/board_assets.py.
 
 Usage:
-    .venv/bin/python scripts/plot_jev_analysis.py
-    .venv/bin/python scripts/plot_jev_analysis.py --records-dir gamelog/rec --out-dir gamelog --dpi 144
+    .venv/bin/python scripts/plot_jev_analysis.py --player stockfish
+    .venv/bin/python scripts/plot_jev_analysis.py --player human --records-dir gamelog/rec --out-dir gamelog --dpi 144
+
+Filenames stay unsuffixed while the records directory holds a single
+opponent; once several opponents mix in, each chart gains the '-<player>'
+suffix (e.g. jev-confidence-vs-move-number-human.png) so sets don't collide.
 """
 from __future__ import annotations
 
@@ -37,6 +42,10 @@ DEFAULT_OUT_DIR = REPO_ROOT / 'gamelog'
 MATE_CP_ANCHOR = 10_000  # mate-in-n scores count as +/- (ANCHOR - STEP*|n|) centipawns
 MATE_CP_STEP = 100
 CP_LOSS_CAP = 1_500  # view cap for plot 3; bigger forced-mate swings are drawn at the cap
+
+# Opponent seat types selectable via --player; 'jev' is always the analyzed side
+# (same seat vocabulary as src/ui/board.py, minus the jev-vs-jev pairing).
+OPPONENTS = ('human', 'random', 'stockfish')
 
 # Theme copied from src/ui/board_assets.py (terminal green/gold panel look).
 THEME = {
@@ -133,6 +142,31 @@ def jev_moves(record: dict) -> list[dict]:
     """Only Jev's moves - Stockfish moves carry no confidence or top-move rows."""
     color = jev_color(record)
     return [move for move in record.get('moves', []) if move.get('color') == color]
+
+
+def jev_opponent_type(record: dict) -> str:
+    """Which player type Jev's opponent is ('stockfish', 'human' or 'random')."""
+    players = record.get('players') or {}
+    jev_seats = {color for color, seat in players.items() if seat and seat.get('type') == 'jev'}
+    if len(jev_seats) != 1:
+        raise ValueError(f'expected exactly one jev player in {record.get("game_id", "<record>")}')
+    opponent = players.get(({'white', 'black'} - jev_seats).pop())
+    return (opponent or {}).get('type')
+
+
+def select_player_records(records: list[dict], player: str) -> list[dict]:
+    """Only records where Jev played against the given opponent type."""
+    return [record for record in records if jev_opponent_type(record) == player]
+
+
+def plot_filename_suffix(records: list[dict], player: str) -> str:
+    """Filename suffix that keeps opposing record sets apart.
+
+    A directory holding a single opponent keeps today's unsuffixed chart
+    names; from the first mixed-set directory on, '-<player>' is appended.
+    """
+    opponent_types = {jev_opponent_type(record) for record in records}
+    return '' if len(opponent_types) == 1 else f'-{player}'
 
 
 def score_to_cp(score: dict | None) -> float | None:
@@ -444,7 +478,7 @@ def game_handles_labels(series: list[GameSeries], marker: bool = False):
     return handles, labels
 
 
-def plot_confidence(series: list[GameSeries], out_path: Path, dpi: int) -> None:
+def plot_confidence(series: list[GameSeries], out_path: Path, dpi: int, opponent: str) -> None:
     """Plot 1 - Jev's confidence (0-100%) after each of its moves, one line per game."""
     import matplotlib.pyplot as plt
 
@@ -463,17 +497,17 @@ def plot_confidence(series: list[GameSeries], out_path: Path, dpi: int) -> None:
         _final_marker(ax, moves[-1], confidences[-1], game.color)
 
     _legend(ax, *game_handles_labels(series))
-    _panel_header(figure, 'Jev game analysis · decision monitoring',
+    _panel_header(figure, f'Jev vs {opponent}',
                   'Jev confidence vs. move number',
-                  f'{len(series)} records · stockfish depth {series[0].depth}')
-    _panel_footer(figure, 'source: gamelog/rec · 1 = jev’s first decision',
+                  f'{len(series)} records')
+    _panel_footer(figure, '1 = jev’s first decision',
                   'ChessWithJev')
     _axis_title(figure, 'Jev move number')
     figure.savefig(out_path, dpi=dpi, facecolor=THEME['bg'])
     plt.close(figure)
 
 
-def plot_evaluations(series: list[GameSeries], out_path: Path, dpi: int) -> None:
+def plot_evaluations(series: list[GameSeries], out_path: Path, dpi: int, opponent: str) -> None:
     """Plot 2 - Stockfish's pawn evaluation after each of Jev's moves (Jev's perspective)."""
     import matplotlib.pyplot as plt
     from matplotlib.patches import Rectangle
@@ -535,9 +569,9 @@ def plot_evaluations(series: list[GameSeries], out_path: Path, dpi: int) -> None
         ax.text(0.978, 0.955, ' · '.join(parts), color=THEME['muted'], fontsize=9,
                 transform=ax.transAxes, va='top', ha='right')
 
-    _panel_header(figure, 'Jev game analysis · position trajectory',
+    _panel_header(figure, f'Jev vs {opponent}',
                   'Stockfish evaluation vs. move number',
-                  'positive = Jev advantage · negative = stockfish advantage')
+                  'evaluation from Jev’s perspective')
     _panel_footer(figure, 'after each of Jev’s moves · evaluation in pawns, from Jev’s perspective',
                   'ChessWithJev')
     _axis_title(figure, 'Jev move number')
@@ -546,7 +580,7 @@ def plot_evaluations(series: list[GameSeries], out_path: Path, dpi: int) -> None
     plt.close(figure)
 
 
-def plot_confidence_loss(series: list[GameSeries], out_path: Path, dpi: int) -> None:
+def plot_confidence_loss(series: list[GameSeries], out_path: Path, dpi: int, opponent: str) -> None:
     """Plot 3 - centipawn loss of every Jev decision against its confidence."""
     import matplotlib.pyplot as plt
     from matplotlib.ticker import MultipleLocator
@@ -592,10 +626,10 @@ def plot_confidence_loss(series: list[GameSeries], out_path: Path, dpi: int) -> 
         ax.text(0.978, 0.9, note,
                 color=THEME['muted'], fontsize=9, transform=ax.transAxes, va='top', ha='right')
 
-    _panel_header(figure, 'Jev game analysis · decision quality',
+    _panel_header(figure, f'Jev vs {opponent}',
                   'Jev confidence vs. centipawn loss',
-                  f'centipawn loss = best - played · mate = ±({MATE_CP_ANCHOR}-{MATE_CP_STEP}n) cp')
-    _panel_footer(figure, 'source: gamelog/rec · dashed: median loss per confidence quantile',
+                  meta='')
+    _panel_footer(figure, 'dashed: median loss per confidence quantile',
                   'ChessWithJev')
     _axis_title(figure, 'Jev confidence')
     _y_axis_title(figure, 'centipawn loss (cp)')
@@ -618,14 +652,18 @@ def _legend(ax, handles, labels) -> None:
 # Entry point
 # --------------------------------------------------------------------------- #
 
-PLOTS = {'jev-confidence-vs-move-number.png': plot_confidence,
-         'stockfish-eval-vs-move-number.png': plot_evaluations,
-         'jev-confidence-vs-cpl.png': plot_confidence_loss}
+# Chart-name stems (without extension); filenames gain '-<player>' once the
+# records directory holds games against more than one opponent.
+PLOTS = {'jev-confidence-vs-move-number': plot_confidence,
+         'stockfish-eval-vs-move-number': plot_evaluations,
+         'jev-confidence-vs-cpl': plot_confidence_loss}
 
 
-def print_summary(series: list[GameSeries]) -> None:
+def print_summary(series: list[GameSeries], opponent: str = '') -> None:
     """Console companion: what the charts say, per game and overall."""
     print()
+    if opponent:
+        print(f'  Jev vs {opponent}')
     for index, game in enumerate(series, start=1):
         final = game.decisions[-1].balance
         losses = [decision.centipawn_loss for decision in game.decisions if decision.centipawn_loss is not None]
@@ -644,17 +682,27 @@ def main(argv: list[str] | None = None) -> int:
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--records-dir', type=Path, default=DEFAULT_RECORDS_DIR,
                         help=f'directory with game record JSON files (default: {DEFAULT_RECORDS_DIR})')
+    parser.add_argument('--player', type=str.casefold, required=True, choices=OPPONENTS,
+                        help='opponent whose games against Jev to plot: '
+                             f'{", ".join(OPPONENTS)}')
     parser.add_argument('--out-dir', type=Path, default=DEFAULT_OUT_DIR,
                         help=f'directory to write the PNG plots into (default: {DEFAULT_OUT_DIR})')
     parser.add_argument('--dpi', type=int, default=144, help='PNG resolution (default: 144)')
     options = parser.parse_args(argv)
 
-    series = build_series(load_game_records(options.records_dir))
+    records = load_game_records(options.records_dir)
+    selected = select_player_records(records, options.player)
+    if not selected:
+        parser.error(f'no Jev games vs. {options.player!r} in {options.records_dir}')
+
+    series = build_series(selected)
+    suffix = plot_filename_suffix(records, options.player)
     options.out_dir.mkdir(parents=True, exist_ok=True)
-    for name, plot in PLOTS.items():
-        plot(series, options.out_dir / name, options.dpi)
-        print(f'  wrote {options.out_dir / name}')
-    print_summary(series)
+    for stem, plot in PLOTS.items():
+        plot_path = options.out_dir / f'{stem}{suffix}.png'
+        plot(series, plot_path, options.dpi, opponent=options.player)
+        print(f'  wrote {plot_path}')
+    print_summary(series, opponent=options.player)
     return 0
 
 

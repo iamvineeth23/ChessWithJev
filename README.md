@@ -63,17 +63,21 @@ The Evaluation tab compares the position after each played move with the positio
 
 ## Analysis plots
 
-Generate three themed analysis charts (app-style colors) from every saved record in `gamelog/rec/`:
+Generate three themed analysis charts (app-style colors) for the saved games in `gamelog/rec/` that Jev played against a chosen opponent:
 
 ```bash
-.venv/bin/python scripts/plot_jev_analysis.py
+.venv/bin/python scripts/plot_jev_analysis.py --player stockfish
 ```
+
+`--player` is required and selects the opponent seating (`stockfish`, `human` or `random`, case-insensitive). Pass it once per opponent to get one separate chart set per pairing, e.g. `--player human` charts only the Jev vs. Human games.
 
 - `gamelog/jev-confidence-vs-move-number.png` — Jev's confidence after each of its moves, one line per game.
 - `gamelog/stockfish-eval-vs-move-number.png` — Stockfish's pawn evaluation after each of Jev's moves, from Jev's perspective, one line per game. The axis starts at +3/-10 pawns and stretches with the data; forced-mate positions carry no pawn value and are drawn as open markers at the axis edge.
 - `gamelog/jev-confidence-vs-cpl.png` — every Jev decision as confidence vs. centipawn loss with a median trend line; the axis is capped at 1500 cp. Forced-mate decisions have no meaningful centipawn loss, so they are excluded from the reported correlation and drawn as open markers at the cap.
 
-Operationally: `--records-dir` and `--out-dir` override the `gamelog/rec` and `gamelog` defaults, `--dpi` sets resolution. The script also prints a per-game summary (final balance, median centipawn loss) and the Spearman correlation ρ(confidence, centipawn loss) over the non-forced-mate decisions.
+While `gamelog/rec/` holds games against a single opponent, the filenames above stay unsuffixed. From the first mixed-opponent directory on, each chart gains its player suffix — `gamelog/jev-confidence-vs-move-number-human.png`, `gamelog/jev-confidence-vs-cpl-stockfish.png`, and so on — so one opponent's set never overwrites another's.
+
+Operationally: `--records-dir` and `--out-dir` override the `gamelog/rec` and `gamelog` defaults, `--dpi` sets resolution. The script also prints a per-game summary (final balance, median centipawn loss) and the Spearman correlation ρ(confidence, centipawn loss) over the non-forced-mate decisions, and exits with an error instead of running if no saved game matches `--player`.
 
 ## Development
 

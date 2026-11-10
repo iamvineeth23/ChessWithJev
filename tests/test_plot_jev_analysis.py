@@ -19,13 +19,13 @@ def plots() -> object:
     return module
 
 
-def record(game_id: str = 'g1', jev: str = 'white') -> dict:
-    """Minimal game record with Jev on one side and Stockfish on the other."""
+def record(game_id: str = 'g1', jev: str = 'white', opponent: str = 'stockfish') -> dict:
+    """Minimal game record with Jev on one side and the chosen opponent on the other."""
     return {
         'game_id': game_id,
         'players': {
-            'white': {'type': 'jev' if jev == 'white' else 'stockfish'},
-            'black': {'type': 'stockfish' if jev == 'white' else 'jev'},
+            'white': {'type': 'jev' if jev == 'white' else opponent},
+            'black': {'type': opponent if jev == 'white' else 'jev'},
         },
         'result': {'score': '1-0' if jev == 'white' else '0-1', 'termination': 'checkmate'},
         'evaluator': {'engine': 'stockfish', 'depth': 12},
@@ -87,6 +87,35 @@ def test_jev_moves_finds_black_jev_and_fails_without_jev(plots):
     with pytest.raises(ValueError):
         plots.jev_moves({'game_id': 'none',
                          'players': {'white': {'type': 'stockfish'}, 'black': {'type': 'stockfish'}}})
+
+
+def test_jev_opponent_type_reports_the_non_jev_seat(plots):
+    assert plots.jev_opponent_type(record()) == 'stockfish'
+    assert plots.jev_opponent_type(record('g2', opponent='human')) == 'human'
+    assert plots.jev_opponent_type(record('g3', jev='black', opponent='random')) == 'random'
+    both_jev = record('g4', opponent='stockfish')
+    both_jev['players']['black'] = {'type': 'jev'}
+    with pytest.raises(ValueError, match='exactly one jev player'):
+        plots.jev_opponent_type(both_jev)  # Jev vs Jev is not a chartable pairing
+    with pytest.raises(ValueError, match='exactly one jev player'):
+        plots.jev_opponent_type({'game_id': 'g5',
+                                 'players': {'white': {'type': 'stockfish'}, 'black': {'type': 'human'}}})
+
+
+def test_select_player_records_keeps_only_matching_opponent_games(plots):
+    opponents = [record('g1', opponent='human'), record('g2'),
+                 record('g3', opponent='random'), record('g4', opponent='human')]
+    human = plots.select_player_records(opponents, 'human')
+    assert [entry['game_id'] for entry in human] == ['g1', 'g4']
+    assert [entry['game_id'] for entry in plots.select_player_records(opponents, 'stockfish')] == ['g2']
+    assert plots.select_player_records([], 'stockfish') == []
+
+
+def test_plot_filename_suffix_only_separates_mixed_record_sets(plots):
+    assert plots.plot_filename_suffix([record()], 'stockfish') == ''
+    assert plots.plot_filename_suffix([record('g1'), record('g2', jev='black')], 'stockfish') == ''
+    assert plots.plot_filename_suffix([record('g1'), record('g2', opponent='human')], 'stockfish') == '-stockfish'
+    assert plots.plot_filename_suffix([record('g1'), record('g2', opponent='human')], 'human') == '-human'
 
 
 def test_score_to_cp_converts_cp_and_mate_scores(plots):
@@ -287,7 +316,7 @@ def test_load_game_records_errors_are_friendly(plots, tmp_path):
 
 def test_eval_zones_shade_above_and_below_zero(plots, monkeypatch, tmp_path):
     captured = capture_render(monkeypatch)
-    plots.plot_evaluations(pawn_series(plots), tmp_path / 'eval.png', 72)
+    plots.plot_evaluations(pawn_series(plots), tmp_path / 'eval.png', 72, opponent='stockfish')
 
     ax = captured['fig'].axes[0]
     green, dark = [patch for patch in ax.patches if patch.get_zorder() == 0.2]
@@ -301,7 +330,7 @@ def test_eval_zones_shade_above_and_below_zero(plots, monkeypatch, tmp_path):
 
 def test_panels_have_no_offset_shadow_rectangle(plots, monkeypatch, tmp_path):
     captured = capture_render(monkeypatch)
-    plots.plot_evaluations(pawn_series(plots), tmp_path / 'eval.png', 72)
+    plots.plot_evaluations(pawn_series(plots), tmp_path / 'eval.png', 72, opponent='human')
 
     strays = [patch for patch in captured['fig'].axes[0].patches
               if not patch.get_clip_on() or patch.get_zorder() <= -1]
@@ -325,6 +354,70 @@ def test_panel_header_puts_a_bold_title_on_top(plots):
         assert meta.get_position()[1] == pytest.approx(kicker.get_position()[1])
     finally:
         plt.close(fig)
+
+
+def test_panel_kicker_shows_only_the_pairing(plots, tmp_path, monkeypatch):
+    game = record('g1')
+    game['moves'] = [jev_move(1, confidence=0.8, wdl=0.5, best={'cp': 10}, played={'cp': 9})]
+    captured = capture_render(monkeypatch)
+    plots.plot_confidence(plots.build_series([game]), tmp_path / 'conf.png', 72, opponent='stockfish')
+
+    texts = [text.get_text().lower() for text in captured['fig'].texts]
+    assert 'jev vs stockfish' in texts
+    removed = ('game analysis', 'decision monitoring', 'position trajectory', 'decision quality')
+    assert not any(phrase in text for text in texts for phrase in removed)
+
+
+def test_cpl_panel_shows_no_formula_meta(plots, tmp_path, monkeypatch):
+    game = record('g1')
+    game['moves'] = [jev_move(1, confidence=0.8, wdl=0.5, best={'cp': 30}, played={'cp': 12})]
+    captured = capture_render(monkeypatch)
+    plots.plot_confidence_loss(plots.build_series([game]), tmp_path / 'cpl.png', 72, opponent='stockfish')
+
+    texts = [text.get_text().lower() for text in captured['fig'].texts]
+    assert not any('centipawn loss =' in text or 'mate = ±' in text for text in texts)
+    assert 'jev confidence vs. centipawn loss' in texts  # only the title remains on top
+
+
+def test_eval_panel_meta_says_the_perspective(plots, tmp_path, monkeypatch):
+    captured = capture_render(monkeypatch)
+    plots.plot_evaluations(pawn_series(plots), tmp_path / 'eval.png', 72, opponent='stockfish')
+
+    texts = [text.get_text().replace('’', "'").lower() for text in captured['fig'].texts]
+    assert "evaluation from jev's perspective" in texts
+    assert not any('positive =' in text or 'negative =' in text for text in texts)  # old wording gone
+
+
+def test_no_footer_cites_the_source_directory(plots, tmp_path, monkeypatch):
+    game = record('g1')
+    game['moves'] = [jev_move(1, confidence=0.8, wdl=0.5, best={'cp': 30}, played={'cp': 12})]
+    series = plots.build_series([game])
+    captured = capture_render(monkeypatch)
+
+    plots.plot_confidence(series, tmp_path / 'conf.png', 72, opponent='stockfish')
+    texts = [text.get_text().replace('’', "'").lower() for text in captured['fig'].texts]
+    assert not any('gamelog' in text for text in texts)
+    assert "1 = jev's first decision" in texts  # the footer's remaining note survives
+
+    plots.plot_evaluations(pawn_series(plots), tmp_path / 'eval.png', 72, opponent='stockfish')
+    texts = [text.get_text().replace('’', "'").lower() for text in captured['fig'].texts]
+    assert not any('gamelog' in text for text in texts)
+
+    plots.plot_confidence_loss(series, tmp_path / 'cpl.png', 72, opponent='stockfish')
+    texts = [text.get_text().replace('’', "'").lower() for text in captured['fig'].texts]
+    assert not any('gamelog' in text for text in texts)
+    assert 'dashed: median loss per confidence quantile' in texts  # remaining note survives
+
+
+def test_confidence_panel_meta_omits_the_engine_depth(plots, tmp_path, monkeypatch):
+    game = record('g1')
+    game['moves'] = [jev_move(1, confidence=0.8, wdl=0.5, best={'cp': 30}, played={'cp': 12})]
+    captured = capture_render(monkeypatch)
+    plots.plot_confidence(plots.build_series([game]), tmp_path / 'conf.png', 72, opponent='stockfish')
+
+    texts = [text.get_text().lower() for text in captured['fig'].texts]
+    assert not any('depth' in text for text in texts)
+    assert '1 records' in texts  # the record count survives on its own
 
 
 # --------------------------------------------------------------------------- #
@@ -386,10 +479,77 @@ def test_main_writes_three_png_charts(plots, tmp_path):
     write_records(tmp_path / 'rec', [game_one, game_two])
     out_dir = tmp_path / 'plots'
 
-    exit_code = plots.main(['--records-dir', str(tmp_path / 'rec'), '--out-dir', str(out_dir), '--dpi', '72'])
+    exit_code = plots.main(['--records-dir', str(tmp_path / 'rec'), '--out-dir', str(out_dir),
+                            '--dpi', '72', '--player', 'stockfish'])
 
     assert exit_code == 0
     names = {path.name for path in out_dir.iterdir()}
-    assert names == set(plots.PLOTS)
+    assert names == {f'{stem}.png' for stem in plots.PLOTS}  # single-opponent set: plain names
+    for path in out_dir.iterdir():
+        assert path.stat().st_size > 0
+
+
+def test_main_requires_the_player_option(plots, tmp_path):
+    write_records(tmp_path / 'rec', [record()])
+
+    with pytest.raises(SystemExit) as exit_info:
+        plots.main(['--records-dir', str(tmp_path / 'rec'), '--out-dir', str(tmp_path / 'plots')])
+
+    assert exit_info.value.code == 2
+    assert not (tmp_path / 'plots').exists()  # nothing is produced without --player
+
+
+def test_main_rejects_unknown_player_choices(plots, tmp_path):
+    write_records(tmp_path / 'rec', [record()])
+
+    with pytest.raises(SystemExit) as exit_info:
+        plots.main(['--records-dir', str(tmp_path / 'rec'), '--player', 'magnus'])
+
+    assert exit_info.value.code == 2
+
+
+def test_main_errors_when_the_records_hold_no_games_for_the_player(plots, tmp_path, capsys):
+    write_records(tmp_path / 'rec', [record()])
+
+    with pytest.raises(SystemExit) as exit_info:
+        plots.main(['--records-dir', str(tmp_path / 'rec'), '--out-dir', str(tmp_path / 'plots'),
+                    '--dpi', '72', '--player', 'human'])
+
+    assert exit_info.value.code == 2
+    assert 'no Jev games vs.' in capsys.readouterr().err
+    assert not (tmp_path / 'plots').exists()
+
+
+def test_main_accepts_cased_player_values(plots, tmp_path, monkeypatch):
+    game = record()
+    game['moves'] = [jev_move(1, confidence=0.9, wdl=0.5, best={'cp': 10}, played={'cp': 9})]
+    write_records(tmp_path / 'rec', [game])
+    captured = capture_render(monkeypatch)
+
+    exit_code = plots.main(['--records-dir', str(tmp_path / 'rec'), '--out-dir', str(tmp_path / 'plots'),
+                            '--dpi', '72', '--player', 'Stockfish'])
+
+    assert exit_code == 0
+    assert 'fig' in captured  # the player was matched after casefolding
+
+
+def test_main_writes_suffixed_charts_when_opponents_mix(plots, tmp_path):
+    stockfish_game = record('s1')
+    stockfish_game['moves'] = [
+        jev_move(1, confidence=0.9, wdl=0.5, best={'cp': 10}, played={'cp': 9}),
+    ]
+    human_game = record('h1', opponent='human')
+    human_game['moves'] = [
+        jev_move(1, confidence=0.3, wdl=0.5, best={'cp': 40}, played={'cp': 20}),
+    ]
+    write_records(tmp_path / 'rec', [stockfish_game, human_game])
+    out_dir = tmp_path / 'plots'
+
+    exit_code = plots.main(['--records-dir', str(tmp_path / 'rec'), '--out-dir', str(out_dir),
+                            '--dpi', '72', '--player', 'human'])
+
+    assert exit_code == 0
+    names = {path.name for path in out_dir.iterdir()}
+    assert names == {f'{stem}-human.png' for stem in plots.PLOTS}  # mixed dir: per-player names
     for path in out_dir.iterdir():
         assert path.stat().st_size > 0
