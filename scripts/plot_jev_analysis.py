@@ -498,11 +498,11 @@ def plot_confidence(series: list[GameSeries], out_path: Path, dpi: int, opponent
 
     _legend(ax, *game_handles_labels(series))
     _panel_header(figure, f'Jev vs {opponent}',
-                  'Jev confidence vs. move number',
-                  f'{len(series)} records')
-    _panel_footer(figure, '1 = jev’s first decision',
-                  'ChessWithJev')
+                  'Jev confidence vs. move number')  # record count meta removed
+    _panel_footer(figure, '',
+                  'ChessWithJev')  # left note removed: move numbering reads from the axis
     _axis_title(figure, 'Jev move number')
+    _y_axis_title(figure, 'Jev confidence (%)')
     figure.savefig(out_path, dpi=dpi, facecolor=THEME['bg'])
     plt.close(figure)
 
@@ -521,7 +521,6 @@ def plot_evaluations(series: list[GameSeries], out_path: Path, dpi: int, opponen
     top = max(3, math.ceil(max(all_values))) if all_values else 3
     bottom = min(-10, math.floor(min(all_values)) - 1) if all_values else -10
     step = pawn_tick_step(top - bottom)
-    pin_inset = (top - bottom) * 0.03  # keep edge pins fully inside the panel
 
     max_moves = max(len(game.decisions) for game in series)
     tick_values = list(range(bottom, top + step, step))
@@ -540,34 +539,27 @@ def plot_evaluations(series: list[GameSeries], out_path: Path, dpi: int, opponen
 
     for game in series:
         moves, values = game.pawn_evals()
+        mate_points = game.mate_points()
         if moves:
+            if mate_points and mate_points[0][0] > moves[-1]:
+                # extend the line horizontally at its last evaluated height so the
+                # M reaches the first forced-mate move without inventing a score
+                moves, values = [*moves, mate_points[0][0]], [*values, values[-1]]
             _glow_line(ax, moves, values, game.color)
-        for move_number, for_jev in game.mate_points():
-            pin = top if for_jev else bottom
-            offset = -pin_inset if for_jev else pin_inset
-            ax.scatter([move_number], [pin + offset], s=60, facecolor='none', edgecolor=game.color,
-                       linewidth=1.6, zorder=4)
-        last = game.decisions[-1]
-        final_y = last.pawn_eval
-        if final_y is None:  # game ended in mate territory: end on its edge pin
-            final_y = top if last.mate_for_jev else bottom
-            final_y += -pin_inset if last.mate_for_jev else pin_inset
-        _final_marker(ax, last.move_number, final_y, game.color)
+            _final_marker(ax, moves[-1], values[-1], game.color)
+            if mate_points:  # M rides beside the end dot, clear of the line's tip
+                ax.annotate('M', (moves[-1], values[-1]), xytext=(12, 0),
+                            textcoords='offset points', color=game.color, fontsize=10,
+                            fontweight='bold', ha='left', va='center', zorder=5)
 
     _legend(ax, *game_handles_labels(series))
 
-    mates = [for_jev for game in series for _, for_jev in game.mate_points()]
-    for_jev_count = sum(1 for for_jev in mates if for_jev)
-    parts = []
-    if for_jev_count:
-        parts.append(f'{for_jev_count} forced mates for Jev '
-                     f'drawn open at the +{top} pawn ceiling')
-    if len(mates) - for_jev_count:
-        parts.append(f'{len(mates) - for_jev_count} forced mates against Jev '
-                     f'drawn open at the {bottom} pawn floor')
-    if parts:
-        ax.text(0.978, 0.955, ' · '.join(parts), color=THEME['muted'], fontsize=9,
-                transform=ax.transAxes, va='top', ha='right')
+    sides = {side for game in series for _, side in game.mate_points()}
+    if sides:
+        directions = [name for side, name in ((True, 'for Jev'), (False, 'against Jev'))
+                      if side in sides]
+        ax.text(0.022, 0.955, f'M = Stockfish detects forced mate {" · ".join(directions)}',
+                color=THEME['muted'], fontsize=9, transform=ax.transAxes, va='top', ha='left')
 
     _panel_header(figure, f'Jev vs {opponent}',
                   'Stockfish evaluation vs. move number',

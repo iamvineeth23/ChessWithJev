@@ -388,6 +388,85 @@ def test_eval_panel_meta_says_the_perspective(plots, tmp_path, monkeypatch):
     assert not any('positive =' in text or 'negative =' in text for text in texts)  # old wording gone
 
 
+def test_eval_panel_marks_each_game_once_at_its_line_end(plots, tmp_path, monkeypatch):
+    game = record('g1')
+    game['moves'] = [
+        jev_move(1, played={'cp': 50}),
+        jev_move(2, played={'mate': -1}),
+        jev_move(3, played={'mate': -1}),  # repeated detections draw no extra markers
+        jev_move(4, played={'mate': -1}),
+    ]
+    captured = capture_render(monkeypatch)
+    plots.plot_evaluations(plots.build_series([game]), tmp_path / 'eval.png', 72, opponent='stockfish')
+
+    ax = captured['fig'].axes[0]
+    assert [text.get_text() for text in ax.texts] == [
+        'M', 'M = Stockfish detects forced mate against Jev']
+    x, y = ax.texts[0].xy  # annotation anchored at the end dot
+    assert x == 2  # at the first detection, not the repeats
+    assert y == pytest.approx(0.5)  # at the line's last evaluated height, not an edge pin
+    dots = ax.collections[0].get_offsets()  # the end dot now sits at the line's tip
+    assert len(dots) == 1
+    assert list(dots[0]) == pytest.approx([2, 0.5])
+
+
+def test_eval_panel_extends_the_line_horizontally_to_a_first_detection(plots, tmp_path, monkeypatch):
+    game = record('g1')
+    game['moves'] = [
+        jev_move(1, played={'cp': 50}),
+        jev_move(2, played={'cp': -100}),  # last numerical evaluation: -1.0 pawns
+        jev_move(3, played={'mate': -1}),
+        jev_move(4, played={'mate': -1}),
+    ]
+    captured = capture_render(monkeypatch)
+    plots.plot_evaluations(plots.build_series([game]), tmp_path / 'eval.png', 72, opponent='stockfish')
+
+    ax = captured['fig'].axes[0]
+    main_line = ax.lines[-1]  # the crisp stroke, not its glow underlay
+    last_x, last_y = main_line.get_xydata()[-1]
+    assert last_x == pytest.approx(3)  # line reaches the detection move
+    assert last_y == pytest.approx(-1.0)  # carried horizontally, no invented score
+    assert ax.texts[0].xy == pytest.approx((3, -1.0))  # M anchored at the bridge's end dot
+
+
+def test_eval_panel_keeps_valid_evals_after_a_mid_line_detection(plots, tmp_path, monkeypatch):
+    game = record('g1')  # the Game 1 shape: mate detected, evals return, mate again
+    game['moves'] = [
+        jev_move(1, played={'cp': 50}),
+        jev_move(2, played={'mate': -1}),
+        jev_move(3, played={'cp': -40}),
+        jev_move(4, played={'cp': -30}),
+        jev_move(5, played={'mate': -1}),
+    ]
+    captured = capture_render(monkeypatch)
+    plots.plot_evaluations(plots.build_series([game]), tmp_path / 'eval.png', 72, opponent='stockfish')
+
+    ax = captured['fig'].axes[0]
+    assert [text.get_text() for text in ax.texts if text.get_text() == 'M'] == ['M']
+    x, y = ax.texts[0].xy
+    assert (x, y) == pytest.approx((4, -0.3))  # anchored at the line's end where evals ran out
+    xs = {float(point[0]) for point in ax.lines[-1].get_xydata()}
+    assert xs == {1, 3, 4}  # evals after the detection stay drawn; no horizontal bridge
+
+
+def test_eval_panel_explains_the_m_marker_from_the_mate_side(plots, tmp_path, monkeypatch):
+    def explanation():
+        return [text.get_text().lower() for text in captured['fig'].axes[0].texts
+                if 'forced mate' in text.get_text().lower()]
+
+    winning = record('win')
+    winning['moves'] = [jev_move(1, played={'cp': 50}), jev_move(2, played={'mate': 3})]
+    captured = capture_render(monkeypatch)
+    plots.plot_evaluations(plots.build_series([winning]), tmp_path / 'eval.png', 72, opponent='random')
+    assert explanation() == ['m = stockfish detects forced mate for jev']
+
+    losing = record('lose')
+    losing['moves'] = [jev_move(1, played={'cp': 50}), jev_move(2, played={'mate': -1})]
+    captured = capture_render(monkeypatch)
+    plots.plot_evaluations(plots.build_series([losing]), tmp_path / 'eval.png', 72, opponent='stockfish')
+    assert explanation() == ['m = stockfish detects forced mate against jev']
+
+
 def test_no_footer_cites_the_source_directory(plots, tmp_path, monkeypatch):
     game = record('g1')
     game['moves'] = [jev_move(1, confidence=0.8, wdl=0.5, best={'cp': 30}, played={'cp': 12})]
@@ -397,7 +476,7 @@ def test_no_footer_cites_the_source_directory(plots, tmp_path, monkeypatch):
     plots.plot_confidence(series, tmp_path / 'conf.png', 72, opponent='stockfish')
     texts = [text.get_text().replace('’', "'").lower() for text in captured['fig'].texts]
     assert not any('gamelog' in text for text in texts)
-    assert "1 = jev's first decision" in texts  # the footer's remaining note survives
+    assert not any('first decision' in text for text in texts)  # numbering note removed
 
     plots.plot_evaluations(pawn_series(plots), tmp_path / 'eval.png', 72, opponent='stockfish')
     texts = [text.get_text().replace('’', "'").lower() for text in captured['fig'].texts]
@@ -417,7 +496,17 @@ def test_confidence_panel_meta_omits_the_engine_depth(plots, tmp_path, monkeypat
 
     texts = [text.get_text().lower() for text in captured['fig'].texts]
     assert not any('depth' in text for text in texts)
-    assert '1 records' in texts  # the record count survives on its own
+    assert not any('records' in text for text in texts)  # record count meta removed
+
+
+def test_confidence_panel_names_the_y_axis(plots, tmp_path, monkeypatch):
+    game = record('g1')
+    game['moves'] = [jev_move(1, confidence=0.8, wdl=0.5, best={'cp': 30}, played={'cp': 12})]
+    captured = capture_render(monkeypatch)
+    plots.plot_confidence(plots.build_series([game]), tmp_path / 'conf.png', 72, opponent='stockfish')
+
+    texts = [text.get_text().lower() for text in captured['fig'].texts]
+    assert 'jev confidence (%)' in texts
 
 
 # --------------------------------------------------------------------------- #
