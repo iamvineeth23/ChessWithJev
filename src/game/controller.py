@@ -1,12 +1,19 @@
 import chess
 import chess.engine
+import chess.svg
+import logging
 import os
 import random
 import shutil
 import sys
-from typesafe_sdk import Choice, TypeSafeClient
+from resvg_py import svg_to_bytes
+from typesafe_sdk import Choice, Image, TypeSafeClient
 
+from src.game.log import write_jev_debug_image
 from src.game.position import Position
+
+
+logger = logging.getLogger(__name__)
 
 
 def stockfish_path() -> str | None:
@@ -114,12 +121,29 @@ class GameController:
             raise RuntimeError('JEV_API_KEY is not set')
         legal_moves = list(board.legal_moves)
         criteria = {move.uci(): board.san(move) for move in legal_moves}
+        fen = board.fen()
+        diagram = chess.svg.board(board, orientation=chess.WHITE, coordinates=False, size=512)
+        png = svg_to_bytes(svg_string=diagram)
+        if '-d' in sys.argv[1:]:
+            try:
+                write_jev_debug_image(png)
+            except OSError as error:
+                logger.warning('Could not save Jev board image: %s', error)
+        side = 'white' if board.turn == chess.WHITE else 'black'
         question = Choice(
-            instructions='Choose the best chess move for the player to move for the given FEN state.',
+            instructions=(
+                f'You are playing chess as {side}.\n\n'
+                'Choose the best legal move for the side to maximise the chance of winning with current state as per `fen`\n\n'
+                'Use `board_image` to visualize the same position, with White at the bottom.'
+            ),
             criteria=criteria,
         )
         with TypeSafeClient(api_key=api_key) as client:
-            response = client.system_one(state={'fen': board.fen()}, questions={'move': question})
+            response = client.system_one(
+                state={'fen': fen, 'board_image': Image(png)},
+                questions={'move': question},
+                extra_headers={'TypeSafe-Danger-Zone-Images': 'true'},
+            )
         answer = response.answers['move']
         selected = chess.Move.from_uci(answer.choice)
         if selected not in legal_moves:

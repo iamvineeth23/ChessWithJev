@@ -1,9 +1,23 @@
 from datetime import date
 import json
 from pathlib import Path
+from threading import Lock
 
 import chess
 import chess.pgn
+
+
+RECORDS_DIR = Path(__file__).resolve().parents[2] / 'gamelog' / 'rec'
+_jev_image_lock = Lock()
+
+
+def write_jev_debug_image(png: bytes) -> None:
+    with _jev_image_lock:
+        RECORDS_DIR.mkdir(parents=True, exist_ok=True)
+        slots = [RECORDS_DIR / f'jev-board-{index}.png' for index in range(1, 4)]
+        modified = {path: path.stat().st_mtime_ns for path in slots if path.exists()}
+        oldest = min(slots, key=lambda path: modified.get(path, -1))
+        oldest.write_bytes(png)
 
 
 def export_pgn(board: chess.Board, players: dict[chess.Color, str] | None = None) -> str:

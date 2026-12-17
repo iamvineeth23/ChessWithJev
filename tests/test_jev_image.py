@@ -1,0 +1,101 @@
+import json
+from email import policy
+from email.parser import BytesParser
+from functools import partial
+from pathlib import Path
+from struct import unpack
+from types import SimpleNamespace
+from unittest.mock import MagicMock
+
+import chess
+import chess.svg
+import httpx2
+import pytest
+from resvg_py import svg_to_bytes
+from typesafe_sdk import TypeSafeClient
+
+from src.game import controller, log
+
+
+def test_jev_sends_current_fen_and_board_png(monkeypatch: pytest.MonkeyPatch) -> None:
+    game = controller.GameController()
+    board = game.position.board
+    for san in ('e4', 'd5', 'exd5'):
+        board.push_san(san)
+    fen = 'rnbqkbnr/ppp1pppp/8/3P4/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2'
+    expected_board = chess.svg.board(
+        chess.Board(fen), orientation=chess.WHITE, coordinates=False, size=512,
+    )
+
+    def handle(request: httpx2.Request) -> httpx2.Response:
+        assert request.headers['TypeSafe-Danger-Zone-Images'] == 'true'
+        mime_headers = f"Content-Type: {request.headers['Content-Type']}\r\n\r\n"
+        message = BytesParser(policy=policy.default).parsebytes(mime_headers.encode() + request.content)
+        parts = {part.get_param('name', header='Content-Disposition'): part for part in message.iter_parts()}
+        assert len(parts) == 2
+        payload = json.loads(parts['request'].get_payload(decode=True))
+        assert payload['state']['fen'] == fen
+        assert payload['questions']['move']['instructions'] == (
+            'You are playing chess as black.\n\n'
+            'Choose the best legal move for the side to maximise the chance of winning with current state as per `fen`\n\n'
+            'Use `board_image` to visualize the same position, with White at the bottom.'
+        )
+        asset = payload['assets'][payload['state']['board_image']]
+        assert asset['type'] == 'image'
+        image = parts[asset['part']]
+        assert image.get_content_type() == 'image/png'
+        png = image.get_payload(decode=True)
+        assert png[:8] == b'\x89PNG\r\n\x1a\n'
+        assert unpack('>II', png[16:24]) == (512, 512)
+        assert png == svg_to_bytes(svg_string=expected_board)
+        return httpx2.Response(200, json={
+            'model': 'jev-1.14.0',
+            'usage': {},
+            'answers': {'move': {
+                'type': 'choice', 'choice': 'd8d5', 'confidence': .8, 'probabilities': {'d8d5': 1.0},
+            }},
+        })
+
+    monkeypatch.setenv('JEV_API_KEY', 'test-key')
+    monkeypatch.setattr(controller, 'TypeSafeClient', partial(
+        TypeSafeClient, transport=httpx2.MockTransport(handle), compression=False,
+    ))
+    assert game.play_jev_move()
+    assert board.peek() == chess.Move.from_uci('d8d5')
+
+
+def test_debug_keeps_three_latest_jev_images(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    records = tmp_path / 'gamelog' / 'rec'
+    monkeypatch.setattr(log, 'RECORDS_DIR', records)
+    monkeypatch.setenv('JEV_API_KEY', 'test-key')
+    game = controller.GameController()
+    submitted = []
+    moves = iter(('e2e4', 'e7e5', 'g1f3', 'b8c6', 'f1b5', 'a7a6'))
+
+    def choose(*, state, questions, extra_headers):
+        submitted.append(state['board_image'].data)
+        move = next(moves)
+        return SimpleNamespace(answers={
+            'move': SimpleNamespace(choice=move, confidence=1.0, probabilities={move: 1.0}),
+        })
+
+    client = MagicMock()
+    client.__enter__.return_value = client
+    client.system_one.side_effect = choose
+    monkeypatch.setattr(controller, 'TypeSafeClient', lambda **kwargs: client)
+
+    monkeypatch.setattr(controller.sys, 'argv', ['chess'])
+    assert game.play_jev_move()
+    assert not records.exists()
+
+    monkeypatch.setattr(controller.sys, 'argv', ['chess', '-d'])
+    assert game.play_jev_move()
+    unrelated = records / 'saved-game.json'
+    unrelated.write_text('{}')
+    for _ in range(4):
+        # A new controller can continue the same rotation, including after a restart.
+        game = controller.GameController(game.position)
+        assert game.play_jev_move()
+        slots = list(records.glob('*.png'))
+        assert sorted(path.read_bytes() for path in slots) == sorted(submitted[max(1, len(submitted) - 3):])
+    assert unrelated.read_text() == '{}'

@@ -28,6 +28,7 @@ The script creates a local `.venv` and installs the Python dependencies. On macO
 ## Configure Jev
 
 Jev is optional (if this is not your goal, although why?). It is used only when you select `jev` as a player in the application.
+For each move, Jev receives the current position as FEN and an image of the 8×8 board with White at the bottom.
 
 1. Create an API key in your TypeSafe account.
 2. Set it in the shell where you will launch the application:
@@ -58,6 +59,7 @@ The Evaluation tab compares the position after each played move with the positio
 
 - `gamelog/latest.json` contains the most recently completed game. After Undo, it follows the revised game, including replacement moves.
 - **Save** writes dated JSON and PGN copies under `gamelog/rec/`.
+- Run `.venv/bin/chess -d` to keep the three most recent Jev board PNGs in `gamelog/rec/`. Each new image replaces the oldest once all three slots are filled.
 - Each JSON log records every move with the Stockfish evaluation after it (`evaluation.wdl_expectation_white`), the top 5 alternative moves Stockfish proposed for that ply as shown in the Move Analysis tab (`stockfish_top_moves`, `null` until that ply has been analysed), the Stockfish eval of the actually played move (`stockfish_played_score_white`, same scale/condition as the top moves, for deriving centipawn loss), and when Jev is a player, Jev's `confidence` in each of its own moves plus its top 5 move recommendations with their probabilities (`jev_top_moves`, absent on other players' moves).
 - **Export PGN** writes the current game under `gamelog/pgn/`.
 

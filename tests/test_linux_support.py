@@ -85,7 +85,7 @@ def test_setup_platform_dependencies(tmp_path, platform):
     assert 'nicegui[native]==' in commands
     requirements = (repo / 'requirements.txt').read_text().splitlines()
     assert {line.split('==')[0] for line in requirements} == {
-        'python-chess', 'nicegui[native]', 'pytest', 'typesafe-sdk', 'pywebview[qt]',
+        'python-chess', 'nicegui[native]', 'pytest', 'typesafe-sdk', 'resvg-py', 'pywebview[qt]',
     }
     assert 'pywebview[qt]==' in commands and '; sys_platform == "linux"' in commands
     assert (repo / '.venv/bin/chess').stat().st_mode & 0o111

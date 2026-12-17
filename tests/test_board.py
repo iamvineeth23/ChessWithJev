@@ -207,7 +207,8 @@ def test_jev_chooses_from_every_legal_move_for_current_fen(monkeypatch: pytest.M
     client_type.assert_called_once_with(api_key='test-key')
     state = client.system_one.call_args.kwargs['state']
     question = client.system_one.call_args.kwargs['questions']['move']
-    assert state == {'fen': chess.STARTING_FEN}
+    assert state['fen'] == chess.STARTING_FEN
+    assert question.instructions.startswith('You are playing chess as white.\n\n')
     assert set(question.criteria) == {move.uci() for move in chess.Board().legal_moves}
     assert question.criteria['e2e4'] == 'e4'
     assert controller.last_jev_prediction == [
