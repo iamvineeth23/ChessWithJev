@@ -1,5 +1,6 @@
 import chess
 import chess.engine
+import chess.pgn
 import chess.svg
 import logging
 import os
@@ -122,6 +123,9 @@ class GameController:
         legal_moves = list(board.legal_moves)
         criteria = {move.uci(): board.san(move) for move in legal_moves}
         fen = board.fen()
+        pgn_game = chess.pgn.Game.from_board(board)
+        pgn_game.headers.clear()
+        pgn = str(pgn_game)
         diagram = chess.svg.board(board, orientation=chess.WHITE, coordinates=False, size=512)
         png = svg_to_bytes(svg_string=diagram)
         if '-d' in sys.argv[1:]:
@@ -132,15 +136,15 @@ class GameController:
         side = 'white' if board.turn == chess.WHITE else 'black'
         question = Choice(
             instructions=(
-                f'You are playing chess as {side}.\n\n'
-                'Choose the best legal move for the side to maximise the chance of winning with current state as per `fen`\n\n'
-                'Use `board_image` to visualize the same position, with White at the bottom.'
+                f'You are playing chess as {side.capitalize()}.\n\n'
+                'Choose the best legal move for your side to maximize your chances of winning, or drawing if a win is not possible, based on the current position in `fen`.\n\n'
+                'Use `pgn` to review the moves played so far, and `board_image` to visualize the current position, with White at the bottom.'
             ),
             criteria=criteria,
         )
         with TypeSafeClient(api_key=api_key) as client:
             response = client.system_one(
-                state={'fen': fen, 'board_image': Image(png)},
+                state={'fen': fen, 'pgn': pgn, 'board_image': Image(png)},
                 questions={'move': question},
                 extra_headers={'TypeSafe-Danger-Zone-Images': 'true'},
             )

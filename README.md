@@ -28,7 +28,7 @@ The script creates a local `.venv` and installs the Python dependencies. On macO
 ## Configure Jev
 
 Jev is optional (if this is not your goal, although why?). It is used only when you select `jev` as a player in the application.
-For each move, Jev receives the current position as FEN and an image of the 8×8 board with White at the bottom.
+For each move, Jev receives the current position as FEN, the game history as PGN, and an image of the 8×8 board with White at the bottom.
 
 1. Create an API key in your TypeSafe account.
 2. Set it in the shell where you will launch the application:

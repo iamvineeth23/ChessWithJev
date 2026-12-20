@@ -35,10 +35,11 @@ def test_jev_sends_current_fen_and_board_png(monkeypatch: pytest.MonkeyPatch) ->
         assert len(parts) == 2
         payload = json.loads(parts['request'].get_payload(decode=True))
         assert payload['state']['fen'] == fen
+        assert payload['state']['pgn'] == '1. e4 d5 2. exd5 *'
         assert payload['questions']['move']['instructions'] == (
-            'You are playing chess as black.\n\n'
-            'Choose the best legal move for the side to maximise the chance of winning with current state as per `fen`\n\n'
-            'Use `board_image` to visualize the same position, with White at the bottom.'
+            'You are playing chess as Black.\n\n'
+            'Choose the best legal move for your side to maximize your chances of winning, or drawing if a win is not possible, based on the current position in `fen`.\n\n'
+            'Use `pgn` to review the moves played so far, and `board_image` to visualize the current position, with White at the bottom.'
         )
         asset = payload['assets'][payload['state']['board_image']]
         assert asset['type'] == 'image'
