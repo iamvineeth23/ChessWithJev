@@ -137,8 +137,12 @@ class GameController:
         question = Choice(
             instructions=(
                 f'You are playing chess as {side.capitalize()}.\n\n'
-                'Choose the best legal move for your side to maximize your chances of winning, or drawing if a win is not possible, based on the current position in `fen`.\n\n'
                 'Use `pgn` to review the moves played so far, and `board_image` to visualize the current position, with White at the bottom.'
+                'Choose the best legal move for your side to maximize your chances of winning, or drawing if a win is not possible, based on the current position in `fen`.\n\n'
+                'Each of the pieces has a value. Pawns are worth 1 point, Knights and Bishops are worth 3 points, Rooks are worth 5 points, and the Queen is worth 9 points. The King is invaluable, as losing it means losing the game.\n\n'
+                'Before choosing a move, consider what your opponent is threatening and how they could respond to your intended move.' 
+                'Avoid leaving your pieces undefended or exposing them to capture unless there is a clear tactical advantage.'
+                'Do not prioritise checks or captures simply because they are available.'
             ),
             criteria=criteria,
         )
