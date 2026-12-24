@@ -644,6 +644,14 @@ def test_only_legal_moves_are_printed(capsys) -> None:
     assert capsys.readouterr().out == 'e4\ne5\n'
 
 
+@pytest.mark.parametrize('white, black', [('human', 'random'), ('jev', 'stockfish')])
+def test_played_moves_are_labelled_with_player_names(white, black, capsys) -> None:
+    view = BoardView(white=white, black=black)
+    assert view.controller.play(chess.Move.from_uci('e2e4'))
+    assert view.controller.play(chess.Move.from_uci('e7e5'))
+    assert capsys.readouterr().out == f'{white.title()}: e4\n{black.title()}: e5\n'
+
+
 def test_print_legal_moves_uses_the_current_position(capsys) -> None:
     position = Position()
     position.set_fen('8/8/8/8/8/8/8/K6k w - - 0 1')
@@ -1386,7 +1394,7 @@ def test_terminal_position_writes_one_game_log() -> None:
     board_view.write_game_log.assert_called_once_with(view.position.board, view.players, view.stockfish_elos,
                                                       view.controller.white_expectation, jev_confidences={},
                                                       stockfish_top_moves={}, stockfish_played_score={},
-                                                      jev_top_moves={})
+                                                      jev_top_moves={}, jev_legal_moves={})
 
 
 def test_incomplete_game_does_not_write_a_log() -> None:
@@ -2293,7 +2301,7 @@ def test_header_save_button_saves_live_board_and_reenables_on_failure(monkeypatc
             log_calls += 1
             assert kwargs == {'save_copy': True, 'mirror_latest': False,
                               'jev_confidences': {prediction_key: 0.75}, 'stockfish_top_moves': {},
-                              'stockfish_played_score': {},
+                              'stockfish_played_score': {}, 'jev_legal_moves': {},
                               'jev_top_moves': {prediction_key: [{'rank': 1, 'san': 'e4', 'uci': 'e2e4',
                                                                   'probability': 0.9, 'selected': True}]}}
             if log_calls == 2:
@@ -2333,6 +2341,9 @@ def test_save_game_records_jev_confidence_and_evaluation_in_saved_copy(tmp_path,
     stacks = tuple(view.position.board.move_stack)
     view.jev_prediction_cache[(chess.STARTING_FEN, (chess.Move.from_uci('e2e4'),))] = \
         ([('e2e4', 'e4', 0.9, True)], 0.86)
+    initial = chess.Board()
+    submitted = [initial.san(move) for move in reversed(list(initial.legal_moves))]
+    view.controller.jev_legal_moves[(chess.STARTING_FEN, stacks[:1])] = submitted
     for length, value in enumerate((0.55, 0.6, 0.65), start=1):
         view.evaluation_cache[(chess.STARTING_FEN, stacks[:length], str(None))] = value
     notify = MagicMock()
@@ -2342,6 +2353,7 @@ def test_save_game_records_jev_confidence_and_evaluation_in_saved_copy(tmp_path,
     payload = json.loads(saved.read_text())
     assert notify.call_args.kwargs['type'] == 'positive'
     assert payload['moves'][0]['move'] == 'e4' and payload['moves'][0]['confidence'] == 0.86
+    assert payload['moves'][0]['legal_moves'] == submitted
     assert payload['moves'][0]['jev_top_moves'] == [{'rank': 1, 'san': 'e4', 'uci': 'e2e4',
                                                      'probability': 0.9, 'selected': True}]
     assert payload['moves'][0]['stockfish_top_moves'] == [{'rank': 1, 'san': 'e4', 'score_white': {'cp': 10}}]

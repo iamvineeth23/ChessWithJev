@@ -45,7 +45,8 @@ def write_pgn(board: chess.Board, path: Path | None = None, *, players: dict[che
 def write_game_log(board: chess.Board, players: dict[chess.Color, str], elos: dict[chess.Color, int], evaluate, save_copy: bool = False, *, mirror_latest: bool = True, jev_confidences: dict[tuple[str, tuple[chess.Move, ...]], float] | None = None,
                    stockfish_top_moves: dict[tuple[str, tuple[chess.Move, ...]], list] | None = None,
                    stockfish_played_score: dict[tuple[str, tuple[chess.Move, ...]], dict] | None = None,
-                   jev_top_moves: dict[tuple[str, tuple[chess.Move, ...]], list] | None = None) -> Path:
+                   jev_top_moves: dict[tuple[str, tuple[chess.Move, ...]], list] | None = None,
+                   jev_legal_moves: dict[tuple[str, tuple[chess.Move, ...]], list[str]] | None = None) -> Path:
     # jev_confidences maps (root fen, move stack including Jev's move) to the confidence
     # Jev had in that Choice, keyed exactly like BoardView.jev_prediction_cache.
     # stockfish_top_moves maps the same key shape to the serialized top-5 alternatives shown in
@@ -70,6 +71,10 @@ def write_game_log(board: chess.Board, players: dict[chess.Color, str], elos: di
             'evaluation': {'wdl_expectation_white': None},
         })
         replay.push(move)
+        if mover == 'jev' and jev_legal_moves is not None:
+            submitted = jev_legal_moves.get((root_fen, tuple(replay.move_stack)))
+            if submitted is not None:
+                moves[-1]['legal_moves'] = submitted
         moves[-1]['fen_after'] = replay.fen()
         moves[-1]['evaluation']['wdl_expectation_white'] = evaluate(replay)
         if stockfish_top_moves is not None:

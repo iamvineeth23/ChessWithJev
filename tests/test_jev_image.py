@@ -100,3 +100,58 @@ def test_debug_keeps_three_latest_jev_images(monkeypatch: pytest.MonkeyPatch, tm
         slots = list(records.glob('*.png'))
         assert sorted(path.read_bytes() for path in slots) == sorted(submitted[max(1, len(submitted) - 3):])
     assert unrelated.read_text() == '{}'
+
+
+def test_game_log_preserves_submitted_jev_move_order(monkeypatch, tmp_path, capsys):
+    from src.ui.board import BoardView, game_snapshot, saved_game
+    from src.ui.analysis_state import restore_analysis
+
+    view = BoardView(white='human', black='jev')
+    monkeypatch.setattr(controller.sys, 'argv', ['chess', '-d'])
+    monkeypatch.setattr(controller, 'write_jev_debug_image', lambda _: None)
+    assert view.controller.play(chess.Move.from_uci('e2e4'))
+    natural_order = [view.position.board.san(move) for move in view.position.board.legal_moves]
+    submitted = []
+
+    def handle(request):
+        mime_headers = f"Content-Type: {request.headers['Content-Type']}\r\n\r\n"
+        message = BytesParser(policy=policy.default).parsebytes(mime_headers.encode() + request.content)
+        part = next(part for part in message.iter_parts()
+                    if part.get_param('name', header='Content-Disposition') == 'request')
+        payload = json.loads(part.get_payload(decode=True))
+        submitted.extend(payload['questions']['move']['criteria'].values())
+        return httpx2.Response(200, json={
+            'model': 'jev-1.14.0', 'usage': {},
+            'answers': {'move': {'type': 'choice', 'choice': 'e7e5',
+                                 'confidence': .8, 'probabilities': {'e7e5': 1.0}}},
+        })
+
+    monkeypatch.setenv('JEV_API_KEY', 'test-key')
+    monkeypatch.setattr(controller.random, 'shuffle', lambda moves: moves.reverse())
+    monkeypatch.setattr(controller, 'TypeSafeClient', partial(
+        TypeSafeClient, transport=httpx2.MockTransport(handle), compression=False,
+    ))
+    monkeypatch.setattr(log, 'Path', lambda _: tmp_path / 'repo' / 'src' / 'game' / 'log.py')
+    assert view.automatic_step()
+    assert submitted == natural_order[::-1]
+    output = capsys.readouterr().out.splitlines()
+    assert output[:3] == ['Human: e4', f'Jev legal moves: {submitted}', 'Jev: e5']
+    assert len(output) == 4
+    board = view.position.board
+    assert output[3] == str([board.san(move) for move in board.legal_moves])
+
+    # Retain the actual request order even when the move is undone and restored later.
+    assert view.position.undo()
+    snapshot = json.loads(json.dumps(game_snapshot(view)))
+    restored = saved_game({'game': snapshot})
+    restored_view = BoardView(position=restored[0], white='human', black='jev')
+    restore_analysis(restored_view, snapshot['analysis'])
+    assert restored_view.position.redo()
+
+    path = log.write_game_log(restored_view.position.board, restored_view.players,
+                              restored_view.stockfish_elos, lambda _: .5,
+                              jev_legal_moves=restored_view.controller.jev_legal_moves)
+    moves = json.loads(path.read_text())['moves']
+    initial = chess.Board()
+    assert moves[0]['legal_moves'] == [initial.san(move) for move in initial.legal_moves]
+    assert moves[1]['legal_moves'] == submitted

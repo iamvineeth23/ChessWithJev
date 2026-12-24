@@ -40,11 +40,14 @@ def best_move_position(board: chess.Board, alternatives: list[tuple[str, chess.e
 
 
 class GameController:
-    def __init__(self, position: Position | None = None) -> None:
+    def __init__(self, position: Position | None = None, *,
+                 players: dict[chess.Color, str] | None = None) -> None:
         self.position = position if position is not None else Position()
+        self.players = players if players is not None else {}
         self.engine: chess.engine.SimpleEngine | None = None
         self.last_jev_prediction: list[tuple[str, str, float, bool]] = []
         self.last_jev_confidence = 0.0
+        self.jev_legal_moves: dict[tuple[str, tuple[chess.Move, ...]], list[str]] = {}
 
     def stockfish_engine(self) -> chess.engine.SimpleEngine:
         if self.engine is None:
@@ -94,7 +97,10 @@ class GameController:
         return alternatives, played_score, loss
 
     def play(self, move: chess.Move) -> bool:
-        return self.position.move(move.from_square, move.to_square, move.promotion)
+        turn = self.position.board.turn
+        return self.position.move(move.from_square, move.to_square, move.promotion,
+                                  player=self.players.get(turn),
+                                  print_next_legal_moves=self.players.get(not turn) != 'jev')
 
     def play_random_move(self) -> bool:
         board = self.position.board
@@ -121,6 +127,7 @@ class GameController:
         if not api_key:
             raise RuntimeError('JEV_API_KEY is not set')
         legal_moves = list(board.legal_moves)
+        random.shuffle(legal_moves)
         criteria = {move.uci(): board.san(move) for move in legal_moves}
         fen = board.fen()
         pgn_game = chess.pgn.Game.from_board(board)
@@ -147,6 +154,8 @@ class GameController:
             criteria=criteria,
         )
         with TypeSafeClient(api_key=api_key) as client:
+            if '-d' in sys.argv[1:]:
+                print(f'Jev legal moves: {list(criteria.values())}', flush=True)
             response = client.system_one(
                 state={'fen': fen, 'pgn': pgn, 'board_image': Image(png)},
                 questions={'move': question},
@@ -164,4 +173,8 @@ class GameController:
             )[:5]
         ]
         self.last_jev_confidence = answer.confidence
-        return self.play(selected)
+        played = self.play(selected)
+        if played:
+            key = (board.root().fen(), tuple(board.move_stack))
+            self.jev_legal_moves[key] = list(criteria.values())
+        return played

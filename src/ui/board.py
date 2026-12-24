@@ -114,6 +114,8 @@ def build_page(storage: MutableMapping[str, object]) -> None:
             return
         view = BoardView(position=position, white=white, black=black, white_elo=white_elo, black_elo=black_elo,
                          on_change=lambda changed: storage.__setitem__('game', game_snapshot(changed)))
+        if '-d' in sys.argv[1:] and view.players[view.position.board.turn] != 'jev':
+            view.position.print_legal_moves()
         if position is not None:
             restore_analysis(view, storage['game'].get('analysis'))
             view.log_current_game = storage['game'].get('log_current_game') is True
@@ -162,8 +164,6 @@ def page() -> None:
 
 
 def main() -> None:
-    if '-d' in sys.argv[1:]:
-        Position().print_legal_moves()
     if sys.platform == 'darwin':
         app.native.start_args['func'] = lock_window_aspect_ratio
     ui.run(native=True, title='ChessWithJev', window_size=(1100, 786), reconnect_timeout=60,

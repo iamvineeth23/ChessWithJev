@@ -48,9 +48,9 @@ class BoardView:
     def __init__(self, position: Position | None = None, white: str = 'human', black: str = 'random', white_elo: int = 1500, black_elo: int = 1500, on_change: Callable[['BoardView'], None] | None = None) -> None:
         if white not in {'human', 'random', 'stockfish', 'jev'} or black not in {'human', 'random', 'stockfish', 'jev'}:
             raise ValueError('Players must be human, random, stockfish, or jev')
-        self.controller = GameController(position)
-        self.position = self.controller.position
         self.players = {chess.WHITE: white, chess.BLACK: black}
+        self.controller = GameController(position, players=self.players)
+        self.position = self.controller.position
         self.stockfish_elos = {chess.WHITE: white_elo, chess.BLACK: black_elo}
         self.black_at_bottom = white != 'human' and black == 'human'
         self.on_change = on_change
@@ -122,6 +122,7 @@ class BoardView:
     def set_fen(self, fen: str) -> None:
         self.position.set_fen(fen)
         self.controller.last_jev_prediction.clear()
+        self.controller.jev_legal_moves.clear()
         self.evaluation_cache.clear()
         self.move_analysis_cache.clear()
         self.jev_prediction_cache.clear()
@@ -138,6 +139,7 @@ class BoardView:
     def set_board(self, board: chess.Board) -> None:
         self.position.set_board(board)
         self.controller.last_jev_prediction.clear()
+        self.controller.jev_legal_moves.clear()
         self.evaluation_cache.clear()
         self.move_analysis_cache.clear()
         self.jev_prediction_cache.clear()
@@ -315,7 +317,8 @@ class BoardView:
                                    jev_confidences=self.jev_confidence_map(),
                                    stockfish_top_moves=self.stockfish_top_moves_map(),
                                    stockfish_played_score=self.stockfish_played_score_map(),
-                                   jev_top_moves=self.jev_top_moves_map())
+                                   jev_top_moves=self.jev_top_moves_map(),
+                                   jev_legal_moves=self.controller.jev_legal_moves.copy())
                 self.logged_position = snapshot
             if self.position.outcome():
                 self.pause_random()
@@ -562,7 +565,8 @@ class BoardView:
                            jev_confidences=self.jev_confidence_map(),
                            stockfish_top_moves=self.stockfish_top_moves_map(),
                            stockfish_played_score=self.stockfish_played_score_map(),
-                           jev_top_moves=self.jev_top_moves_map())
+                           jev_top_moves=self.jev_top_moves_map(),
+                           jev_legal_moves=self.controller.jev_legal_moves.copy())
             self.logged_position = self.position.snapshot()
 
     def render(self) -> None:
@@ -630,7 +634,8 @@ class BoardView:
                                       jev_confidences=self.jev_confidence_map(),
                                       stockfish_top_moves=self.stockfish_top_moves_map(),
                                       stockfish_played_score=self.stockfish_played_score_map(),
-                                      jev_top_moves=self.jev_top_moves_map())
+                                      jev_top_moves=self.jev_top_moves_map(),
+                                      jev_legal_moves=self.controller.jev_legal_moves.copy())
             await run.io_bound(write_pgn, board, path.with_suffix('.pgn'), players=self.players.copy())
             ui.notify(f'Game saved to gamelog/rec/{path.name}', type='positive')
         except Exception as error:

@@ -96,7 +96,8 @@ class Position:
     def print_legal_moves(self) -> None:
         print([self.board.san(move) for move in self.board.legal_moves], flush=True)
 
-    def move(self, source: chess.Square, target: chess.Square, promotion: chess.PieceType | None = None) -> bool:
+    def move(self, source: chess.Square, target: chess.Square, promotion: chess.PieceType | None = None,
+             *, player: str | None = None, print_next_legal_moves: bool = True) -> bool:
         if self.outcome():
             return False
         move = chess.Move(source, target, promotion=promotion)
@@ -105,7 +106,7 @@ class Position:
         notation = self.board.san(move)
         self.board.push(move)
         self.redo_stack.clear()
-        print(notation, flush=True)
-        if '-d' in sys.argv[1:]:
+        print(f'{player.title()}: {notation}' if player else notation, flush=True)
+        if print_next_legal_moves and '-d' in sys.argv[1:]:
             self.print_legal_moves()
         return True

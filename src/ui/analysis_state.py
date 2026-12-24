@@ -56,6 +56,8 @@ def analysis_snapshot(view) -> dict:
                 'moves': [[uci, san, probability, selected] for uci, san, probability, selected in predictions],
                 'confidence': confidence,
             }
+        if key in view.controller.jev_legal_moves:
+            entry['jev_legal_moves'] = view.controller.jev_legal_moves[key]
         positions.append(entry)
     # Bump the version when analysis settings (depth 18, MultiPV 5) or score format change. New
     # optional entries (predictions, redo continuation, best_expectation) stay on the same version because old
@@ -98,6 +100,13 @@ def restore_analysis(view, snapshot) -> None:
             view.evaluation_cache[(*key, str(claim))] = expectation
         if not ply:
             continue
+        submitted = entry.get('jev_legal_moves')
+        if isinstance(submitted, list) and all(isinstance(san, str) for san in submitted):
+            previous = replay.copy(stack=True)
+            previous.pop()
+            legal = [previous.san(move) for move in previous.legal_moves]
+            if sorted(submitted) == sorted(legal):
+                view.controller.jev_legal_moves[key] = submitted.copy()
         if 'analysis' in entry:
             try:
                 analysis = entry['analysis']
